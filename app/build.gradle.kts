@@ -7,14 +7,16 @@ plugins {
 android {
     namespace = "com.horizon.logoss10ultra"
     compileSdk = 37
+
     defaultConfig {
-        applicationId = "com.horizontalzzz.logosfrostlink"
+        applicationId = "com.horizon.logoss10ultra"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -24,14 +26,24 @@ android {
             isMinifyEnabled = false
         }
     }
-    buildFeatures { compose = true }
+
+    buildFeatures {
+        compose = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    testOptions { animationsDisabled = true }
+
+    testOptions {
+        animationsDisabled = true
+    }
 }
-kotlin { jvmToolchain(17) }
+
+kotlin {
+    jvmToolchain(17)
+}
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -42,11 +54,13 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -1,5 +1,8 @@
 package com.horizon.logoss10ultra
 
+import android.provider.Settings
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lightbulb
@@ -15,11 +18,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import com.horizon.logoss10ultra.domain.SimulatorReducer
 import com.horizon.logoss10ultra.domain.model.SimulatorEvent
 import com.horizon.logoss10ultra.domain.model.SimulatorState
 import com.horizon.logoss10ultra.ui.screens.ControlScreen
 import com.horizon.logoss10ultra.ui.screens.LightingScreen
+import com.horizon.logoss10ultra.ui.theme.LogosDesignTokens
 
 enum class LogosDestination { Control, Lighting }
 
@@ -27,11 +33,23 @@ enum class LogosDestination { Control, Lighting }
 fun LogosS10App() {
     var state by remember { mutableStateOf(SimulatorState()) }
     var destination by remember { mutableStateOf(LogosDestination.Control) }
-    val dispatch: (SimulatorEvent) -> Unit = { event ->
-        state = SimulatorReducer.reduce(state, event)
+    val context = LocalContext.current
+    val animationDuration = remember {
+        val animatorScale = runCatching {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        }.getOrDefault(1f)
+        if (animatorScale <= 0f) 0 else 200
     }
+    val activeColor by animateColorAsState(
+        targetValue = if (destination == LogosDestination.Control) LogosDesignTokens.SurfaceStrong
+            else LogosDesignTokens.Surface,
+        animationSpec = tween(durationMillis = animationDuration),
+        label = "navigation-surface"
+    )
+    val dispatch: (SimulatorEvent) -> Unit = { event -> state = SimulatorReducer.reduce(state, event) }
+
     Scaffold(bottomBar = {
-        NavigationBar {
+        NavigationBar(containerColor = activeColor) {
             NavigationBarItem(
                 selected = destination == LogosDestination.Control,
                 onClick = { destination = LogosDestination.Control },

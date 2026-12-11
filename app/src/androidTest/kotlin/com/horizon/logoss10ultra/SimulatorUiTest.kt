@@ -1,7 +1,10 @@
 package com.horizon.logoss10ultra
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import org.junit.Rule
 import org.junit.Test
@@ -10,17 +13,23 @@ import com.horizon.logoss10ultra.ui.theme.LogosTheme
 class SimulatorUiTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun controlScreenShowsSimulatedTelemetry() {
+    @Test fun controlScreenShowsSimulatedTelemetryAndInterlock() {
         compose.setContent { LogosTheme { LogosS10App() } }
-        compose.onNodeWithText("SIMULATOR · OFFLINE").assertIsDisplayed()
-        compose.onNodeWithText("SIM 5.8 °C").assertIsDisplayed()
-        compose.onNodeWithText("SIM 12 W").assertIsDisplayed()
+        compose.onNodeWithText("LOCAL SIMULATOR · OFFLINE").assertIsDisplayed()
+        compose.onNodeWithText("1.8-INCH DISPLAY PREVIEW · READ ONLY").assertIsDisplayed()
+        compose.onNodeWithText("Temperature").assertIsDisplayed()
         compose.onNodeWithText("Peltier").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Peltier switch").assertIsEnabled().performClick()
+        compose.onNodeWithContentDescription("Pump switch").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Fan switch").assertIsNotEnabled()
     }
 
-    @Test fun navigationExposesOnlyControlAndLighting() {
+    @Test fun navigationExposesOnlyControlAndLightingAndLightingMirrorsState() {
         compose.setContent { LogosTheme { LogosS10App() } }
         compose.onNodeWithText("Control").assertIsDisplayed()
-        compose.onNodeWithText("Lighting").assertIsDisplayed()
+        compose.onNodeWithText("Lighting").performClick()
+        compose.onNodeWithText("RGB CONTROLS · SIM ONLY · OFFLINE").assertIsDisplayed()
+        compose.onNodeWithText("1.8-INCH DISPLAY PREVIEW · READ ONLY").assertIsDisplayed()
+        compose.onNodeWithText("RGB state").assertIsDisplayed()
     }
 }
