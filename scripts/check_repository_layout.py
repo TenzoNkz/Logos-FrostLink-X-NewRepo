@@ -1,48 +1,50 @@
+#!/usr/bin/env python3
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = [
-    ".gitignore",
-    "settings.gradle.kts",
-    "build.gradle.kts",
-    "gradle.properties",
-    "gradle/libs.versions.toml",
-    "gradle/wrapper/gradle-wrapper.properties",
-    "gradlew",
-    "gradlew.bat",
-    "app/build.gradle.kts",
-    "app/src/main/AndroidManifest.xml",
+REQUIRED = (
+    "AGENTS.md", "README.md", "build.gradle.kts", "settings.gradle.kts",
+    "gradle.properties", "gradle/libs.versions.toml", "gradle/wrapper/gradle-wrapper.jar",
+    "app/build.gradle.kts", "app/src/main/AndroidManifest.xml",
     "app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt",
     "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/navigation/LogosNavigation.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/theme/LogosDesignTokens.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/theme/LogosTheme.kt",
+    "app/src/main/kotlin/com/horizon/logoss10ultra/domain/SimulatorReducer.kt",
     "app/src/main/kotlin/com/horizon/logoss10ultra/domain/model/SimulatorState.kt",
     "app/src/main/kotlin/com/horizon/logoss10ultra/domain/model/SimulatorEvent.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/domain/SimulatorReducer.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/GlassPanel.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/TelemetryPreview.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/ModeSelector.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/PeltierCard.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/PumpCard.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/FanCard.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/components/RgbControls.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/screens/ControlScreen.kt",
-    "app/src/main/kotlin/com/horizon/logoss10ultra/ui/screens/LightingScreen.kt",
     "app/src/test/kotlin/com/horizon/logoss10ultra/SimulatorReducerTest.kt",
-    "app/src/androidTest/kotlin/com/horizon/logoss10ultra/SimulatorUiTest.kt"
-]
+    "app/src/androidTest/kotlin/com/horizon/logoss10ultra/SimulatorUiTest.kt",
+    ".github/workflows/documentation-validation.yml", ".github/workflows/android-validation.yml",
+    ".github/workflows/android-debug-apk.yml", ".github/workflows/import-legacy-history.yml",
+    "brain/operations/CHAT_TRANSFER.md", "docs/product/APP_SPECIFICATION.md",
+)
 
-def main():
-    missing = [name for name in REQUIRED if not (ROOT / name).is_file()]
-    if missing:
-        print("Missing required files:\n" + "\n".join(missing), file=sys.stderr)
+def validate_layout(root: Path) -> list[str]:
+    errors = [f"missing required path: {p}" for p in REQUIRED if not (root / p).exists()]
+    build_path = root / "app/build.gradle.kts"
+    manifest_path = root / "app/src/main/AndroidManifest.xml"
+    nav_path = root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt"
+    gradle = build_path.read_text(encoding="utf-8") if build_path.exists() else ""
+    manifest = manifest_path.read_text(encoding="utf-8") if manifest_path.exists() else ""
+    nav = nav_path.read_text(encoding="utf-8") if nav_path.exists() else ""
+    if 'applicationId = "com.horizon.logoss10ultra"' not in gradle:
+        errors.append("base applicationId must be com.horizon.logoss10ultra")
+    if 'applicationIdSuffix = ".debug"' not in gradle:
+        errors.append("Debug applicationIdSuffix .debug is required")
+    if any(term in manifest for term in ("android.permission.INTERNET", "android.permission.BLUETOOTH", "android.permission.ACCESS_WIFI_STATE")):
+        errors.append("simulator manifest must not request network/Bluetooth/Wi-Fi permissions")
+    if "Control" not in nav or "Lighting" not in nav:
+        errors.append("the only primary destinations must be Control and Lighting")
+    if any(term in nav for term in ("Connection", "Device", "Settings")):
+        errors.append("unexpected primary destination detected")
+    return errors
+
+def main() -> int:
+    errors = validate_layout(Path(__file__).resolve().parents[1])
+    for error in errors:
+        print(error, file=sys.stderr)
+    if errors:
         return 1
-    if not (ROOT / "gradle/wrapper/gradle-wrapper.jar").is_file():
-        print("Missing official Gradle wrapper JAR", file=sys.stderr)
-        return 1
-    print(f"Repository layout passed: {len(REQUIRED) + 2} required paths.")
+    print("Repository layout validation passed.")
     return 0
 
 if __name__ == "__main__":
