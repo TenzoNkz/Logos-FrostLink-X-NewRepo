@@ -1,0 +1,128 @@
+name: FrostLink X — Android Debug APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source SHA with Android Source Validation SUCCESS
+        required: true
+        type: string
+      source_tree:
+        description: Exact source tree SHA
+        required: true
+        type: string
+      source_validation_run:
+        description: Successful source validation run ID
+        required: true
+        type: string
+      source_validation_job:
+        description: Successful source validation job ID
+        required: true
+        type: string
+      documentation_run:
+        description: Successful documentation validation run ID
+        required: true
+        type: string
+      documentation_job:
+        description: Successful documentation validation job ID
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: frostlink-debug-apk
+  cancel-in-progress: false
+
+jobs:
+  debug:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Enforce live task and exact source gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SOURCE_TREE: ${{ inputs.source_tree }}
+          SOURCE_RUN: ${{ inputs.source_validation_run }}
+          SOURCE_JOB: ${{ inputs.source_validation_job }}
+          DOC_RUN: ${{ inputs.documentation_run }}
+          DOC_JOB: ${{ inputs.documentation_job }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -F "BUILD_APP_TASK: READY_FOR_BUILD_COMMAND" brain/operations/CHAT_TRANSFER.md
+          grep -qx 'Import Status: VERIFIED' archive/import-request.md
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN}" --jq '.head_sha + ":" + .conclusion')" = "${SOURCE_SHA}:success"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${SOURCE_JOB}" --jq '.conclusion' | grep -qx success
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${DOC_RUN}" --jq '.conclusion')" = success
+          gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${DOC_JOB}" --jq '.conclusion' | grep -qx success
+          git merge-base --is-ancestor "$SOURCE_SHA" origin/main
+          test "$(git rev-parse "$SOURCE_SHA^{tree}")" = "$SOURCE_TREE"
+      - name: Checkout validated source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+      - name: Set up JDK 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+      - name: Build non-publishing Debug APK
+        run: |
+          set -euo pipefail
+          test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "1b43385eec8379bc010ebdc71d8d400c2fb03c2c40c2ac34abb601d2bf85db93"
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+      - name: Verify one APK and Debug application ID
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print)
+          test "${#apks[@]}" -eq 1
+          test -s "${apks[0]}"
+          AAPT=$(find "${ANDROID_HOME}/build-tools" -type f -name aapt | sort -V | tail -n1)
+          "$AAPT" dump badging "${apks[0]}" | grep -F "package: name='com.horizon.logoss10ultra.debug'"
+          SIZE=$(stat -c '%s' "${apks[0]}")
+          SHA=$(sha256sum "${apks[0]}" | awk '{print $1}')
+          echo "path=${apks[0]}" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+      - name: Upload one Debug APK
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: logos-frostlink-x-debug-apk
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Download and verify artifact round trip
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: logos-frostlink-x-debug-apk
+          path: /tmp/frostlink-apk
+      - name: Verify count, size, SHA-256 and byte identity
+        env:
+          APK_PATH: ${{ steps.apk.outputs.path }}
+          EXPECTED_SIZE: ${{ steps.apk.outputs.size }}
+          EXPECTED_SHA: ${{ steps.apk.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mapfile -t downloaded < <(find /tmp/frostlink-apk -type f -name '*.apk' -print)
+          test "${#downloaded[@]}" -eq 1
+          test "$(stat -c '%s' "${downloaded[0]}")" = "$EXPECTED_SIZE"
+          test "$(sha256sum "${downloaded[0]}" | awk '{print $1}')" = "$EXPECTED_SHA"
+          cmp "$APK_PATH" "${downloaded[0]}"

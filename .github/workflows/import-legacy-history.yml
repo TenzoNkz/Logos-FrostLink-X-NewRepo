@@ -1,0 +1,59 @@
+name: FrostLink X — Legacy History Compatibility Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact successor source SHA with successful Android Source Validation
+        required: true
+        type: string
+      source_validation_run:
+        description: Source Validation run ID
+        required: true
+        type: string
+      source_validation_job:
+        description: Source Validation job ID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: frostlink-history-compatibility
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout successor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify exact-SHA source evidence and explain blocker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SOURCE_RUN: ${{ inputs.source_validation_run }}
+          SOURCE_JOB: ${{ inputs.source_validation_job }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN}" --jq '.head_sha + ":" + .conclusion')" = "${SOURCE_SHA}:success"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${SOURCE_JOB}" --jq '.conclusion' | grep -qx success
+          git merge-base --is-ancestor "$SOURCE_SHA" origin/main
+          test "$(git rev-parse --show-object-format)" = "sha256"
+          SOURCE_LENGTH=$(git ls-remote https://github.com/TenzoNkz/Logos-S10-App.git refs/heads/main | awk '{print length($1)}')
+          test "$SOURCE_LENGTH" = "40"
+          {
+            echo "## History import: BLOCKED"
+            echo
+            echo "- Legacy main uses SHA-1 Git object IDs (40 characters)."
+            echo "- Successor main uses SHA-256 Git object IDs."
+            echo "- Git rejects a direct fetch between the two object formats."
+            echo "- No subtree, snapshot, squash, commit rewrite or LFS transfer was attempted."
+            echo "- The Build App task remains blocked pending a separately approved compatible history-preservation design."
+          } >> "$GITHUB_STEP_SUMMARY"

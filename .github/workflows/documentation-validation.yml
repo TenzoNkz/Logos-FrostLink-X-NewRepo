@@ -1,0 +1,49 @@
+name: FrostLink X — Documentation Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "**/*.md"
+      - "archive/**"
+      - "brain/**"
+      - "docs/**"
+      - "scripts/**"
+      - "tests/repository/**"
+      - ".github/workflows/documentation-validation.yml"
+      - "app/src/**"
+      - "app/build.gradle.kts"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frostlink-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Python runtime
+        run: python3 --version
+      - name: Repository contract tests
+        run: python3 -m unittest discover -s tests/repository -p 'test_*.py' -v
+      - name: Repository layout
+        run: python3 scripts/check_repository_layout.py
+      - name: Markdown links and fragments
+        run: python3 scripts/check_markdown_links.py
+      - name: Tracked inventory and forbidden artifacts
+        run: python3 scripts/check_repository_inventory.py

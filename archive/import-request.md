@@ -1,12 +1,11 @@
 # One-time legacy history import request
 
-- Import Status: PENDING
+- Import Status: BLOCKED
 - Source repository: TenzoNkz/Logos-S10-App
-- Source ref: main (resolve live SHA at import time)
-- Destination repository: TenzoNkz/Logos-FrostLink-X-NewRepo
-- Exact prefix: archive/legacy/Logos-S10-App/
-- Method: non-squashed git subtree; preserve all commits and namespaced tags
-- LFS: fetch, verify and transfer every referenced object
-- Secret scan: pinned gitleaks across reachable Git history and LFS payloads
-- Proof required: source main is an ancestor; archive tree equals source main tree; commit/tag/LFS counts recorded
-- Never snapshot, squash, rewrite or mutate the legacy source.
+- Legacy main commit-ID length: 40 characters; Git SHA-1 object format.
+- Successor repository: TenzoNkz/Logos-FrostLink-X-NewRepo
+- Successor main object format: Git SHA-256; 64-character object IDs.
+- Blocker: Git rejects direct fetch between these object formats with a mismatched-algorithms error, reproduced locally.
+- Required acceptance: non-squashed source main commit is an ancestor of the successor commit graph and imported subtree tree is identical. These checks cannot be met with the current object-format pair.
+- No subtree import, snapshot, squash, history rewrite or legacy repository mutation was performed.
+- Resolution requires a separately owner-authorized preservation design compatible with both object formats.

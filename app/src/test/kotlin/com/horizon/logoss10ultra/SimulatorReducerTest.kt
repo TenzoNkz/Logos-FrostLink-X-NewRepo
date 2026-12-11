@@ -62,6 +62,26 @@ class SimulatorReducerTest {
         assertEquals(on, SimulatorReducer.reduce(on, SimulatorEvent.SetAdaptiveTarget(Double.NaN)))
     }
 
+    @Test fun pumpAndFanSpeedsRemainAdjustableWhilePeltierInterlockIsActive() {
+        val active = SimulatorReducer.reduce(SimulatorState(), SimulatorEvent.SetPeltier(true))
+        val changedPump = SimulatorReducer.reduce(active, SimulatorEvent.SetPumpSpeed(84))
+        val changedFan = SimulatorReducer.reduce(changedPump, SimulatorEvent.SetFanSpeed(36))
+        assertTrue(changedFan.peltierOn)
+        assertEquals(80, changedFan.pumpSpeed)
+        assertEquals(40, changedFan.fanSpeed)
+        assertEquals(changedFan, SimulatorReducer.reduce(changedFan, SimulatorEvent.SetPump(false)))
+        assertEquals(changedFan, SimulatorReducer.reduce(changedFan, SimulatorEvent.SetFan(false)))
+    }
+
+    @Test fun adaptiveDemoTargetRejectsOutOfRangeAndNonFiniteInputs() {
+        val adaptive = SimulatorReducer.reduce(SimulatorState(), SimulatorEvent.SetMode(OperatingMode.Adaptive))
+        for (value in listOf(0.0, 99.0, Double.NaN, Double.POSITIVE_INFINITY)) {
+            val after = SimulatorReducer.reduce(adaptive, SimulatorEvent.SetAdaptiveTarget(value))
+            assertEquals(adaptive.adaptiveTargetC, after.adaptiveTargetC, 0.0)
+        }
+        assertTrue(adaptive.adaptiveDemoOutput in 0..100)
+    }
+
     @Test fun lightingRemainsLocalTypedStateAndBrightnessIsQuantized() {
         val changed = SimulatorReducer.reduce(SimulatorState(), SimulatorEvent.SetRgbPreset(RgbPreset.Violet))
         val effect = SimulatorReducer.reduce(changed, SimulatorEvent.SetLightingEffect(LightingEffect.Pulse))
