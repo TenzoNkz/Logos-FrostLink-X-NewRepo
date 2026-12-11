@@ -52,8 +52,8 @@ class LayoutTests(unittest.TestCase):
         with temp:
             nav = root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt"
             nav.write_text(
-                "import android.provider.Settings\\n"
-                "enum class LogosDestination { Control, Lighting }\\n"
+                "import android.provider.Settings\n"
+                "enum class LogosDestination { Control, Lighting }\n"
                 "val animatorScale = Settings.Global.ANIMATOR_DURATION_SCALE"
             )
             self.assertEqual([], validate_layout(root))

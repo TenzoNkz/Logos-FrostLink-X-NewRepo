@@ -72,7 +72,7 @@ jobs:
           set -euo pipefail
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" "platform-tools" "emulator" "system-images;android-36;google_apis;x86_64"
+          "${SDKMANAGER}" "platforms;android-37.0" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Verify official Gradle wrapper and distribution
         shell: bash
         run: |

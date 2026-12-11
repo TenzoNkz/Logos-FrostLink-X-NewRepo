@@ -34,7 +34,7 @@ def validate_layout(root: Path) -> list[str]:
     if any(term in manifest for term in ("android.permission.INTERNET", "android.permission.BLUETOOTH", "android.permission.ACCESS_WIFI_STATE")):
         errors.append("simulator manifest must not request network/Bluetooth/Wi-Fi permissions")
     destination_match = re.search(
-        r"\\benum\\s+class\\s+LogosDestination\\s*\\{([^}]*)\\}", nav, re.DOTALL
+        r"\benum\s+class\s+LogosDestination\s*\{([^}]*)\}", nav, re.DOTALL
     )
     if destination_match is None:
         errors.append("the navigation must declare the LogosDestination enum")
