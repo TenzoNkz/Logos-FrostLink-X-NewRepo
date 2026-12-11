@@ -32,7 +32,7 @@ class LayoutTests(unittest.TestCase):
             f.write_text("ok")
         (root / "app/build.gradle.kts").write_text('applicationId = "com.horizon.logoss10ultra"\napplicationIdSuffix = ".debug"')
         (root / "app/src/main/AndroidManifest.xml").write_text("<manifest/>")
-        (root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt").write_text("Control Lighting")
+        (root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt").write_text("enum class LogosDestination { Control, Lighting }")
         return temp, root
 
     def test_full_layout_and_debug_identity_are_accepted(self):
@@ -46,3 +46,21 @@ class LayoutTests(unittest.TestCase):
             manifest = root / "app/src/main/AndroidManifest.xml"
             manifest.write_text('<manifest><uses-permission android:name="android.permission.INTERNET"/></manifest>')
             self.assertTrue(any("permission" in item for item in validate_layout(root)))
+
+    def test_android_settings_api_is_not_misclassified_as_a_destination(self):
+        temp, root = self._root()
+        with temp:
+            nav = root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt"
+            nav.write_text(
+                "import android.provider.Settings\\n"
+                "enum class LogosDestination { Control, Lighting }\\n"
+                "val animatorScale = Settings.Global.ANIMATOR_DURATION_SCALE"
+            )
+            self.assertEqual([], validate_layout(root))
+
+    def test_unapproved_primary_destination_is_rejected(self):
+        temp, root = self._root()
+        with temp:
+            nav = root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt"
+            nav.write_text("enum class LogosDestination { Control, Lighting, Settings }")
+            self.assertTrue(any("only primary destinations" in item for item in validate_layout(root)))

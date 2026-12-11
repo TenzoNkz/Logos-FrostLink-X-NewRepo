@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import re
 import sys
 
 REQUIRED = (
@@ -32,10 +33,15 @@ def validate_layout(root: Path) -> list[str]:
         errors.append("Debug applicationIdSuffix .debug is required")
     if any(term in manifest for term in ("android.permission.INTERNET", "android.permission.BLUETOOTH", "android.permission.ACCESS_WIFI_STATE")):
         errors.append("simulator manifest must not request network/Bluetooth/Wi-Fi permissions")
-    if "Control" not in nav or "Lighting" not in nav:
-        errors.append("the only primary destinations must be Control and Lighting")
-    if any(term in nav for term in ("Connection", "Device", "Settings")):
-        errors.append("unexpected primary destination detected")
+    destination_match = re.search(
+        r"\\benum\\s+class\\s+LogosDestination\\s*\\{([^}]*)\\}", nav, re.DOTALL
+    )
+    if destination_match is None:
+        errors.append("the navigation must declare the LogosDestination enum")
+    else:
+        destinations = [item.strip() for item in destination_match.group(1).split(",") if item.strip()]
+        if destinations != ["Control", "Lighting"]:
+            errors.append("the only primary destinations must be Control and Lighting")
     return errors
 
 def main() -> int:
