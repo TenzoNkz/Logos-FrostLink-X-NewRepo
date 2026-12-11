@@ -78,9 +78,9 @@ jobs:
         run: |
           set -euo pipefail
           java -version
-          test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "1b43385eec8379bc010ebdc71d8d400c2fb03c2c40c2ac34abb601d2bf85db93"
-          grep -Fx 'distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip' gradle/wrapper/gradle-wrapper.properties
-          grep -Fx 'distributionSha256Sum=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b' gradle/wrapper/gradle-wrapper.properties
+          test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "4171208146f46b04ce777906271a9e1a57f9fda3977bb81b18ed1f2a5707c42c"
+          grep -Fx 'distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.1-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          grep -Fx 'distributionSha256Sum=dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f' gradle/wrapper/gradle-wrapper.properties
           chmod +x gradlew
           ./gradlew --version
       - name: Run Android lint, unit tests and Debug compilation

@@ -100,7 +100,7 @@ jobs:
       - name: Build non-publishing Debug APK
         run: |
           set -euo pipefail
-          test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "1b43385eec8379bc010ebdc71d8d400c2fb03c2c40c2ac34abb601d2bf85db93"
+          test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "4171208146f46b04ce777906271a9e1a57f9fda3977bb81b18ed1f2a5707c42c"
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug
       - name: Verify one APK and Debug application ID
