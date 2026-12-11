@@ -101,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "4171208146f46b04ce777906271a9e1a57f9fda3977bb81b18ed1f2a5707c42c"
-          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')" = "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')" = "238e777fcddd7e34f9708186085def2abd6e08e658505b38718d79d74c21abd5"
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug
       - name: Verify one APK and Debug application ID

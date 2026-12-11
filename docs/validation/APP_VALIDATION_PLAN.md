@@ -5,7 +5,7 @@
 - Python repository checker unit tests.
 - Required layout, source-contract and no-hardware-permission checks.
 - Internal Markdown relative links/fragments and tracked inventory.
-- Official Gradle v9.8.1 wrapper JAR source object and distribution SHA-256 checksum `dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`.
+- Official Gradle v9.8.1 wrapper JAR (raw SHA-256 `238e777fcddd7e34f9708186085def2abd6e08e658505b38718d79d74c21abd5`) and distribution SHA-256 checksum `dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`.
 - Version catalog contains pinned stable versions.
 
 ## Android Source Validation
