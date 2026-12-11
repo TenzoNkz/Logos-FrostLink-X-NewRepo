@@ -55,3 +55,16 @@ class AdoptionTests(unittest.TestCase):
         self.assertIn('applicationIdSuffix = ".debug"', build)
         self.assertNotIn("signingConfig", build)
         self.assertNotIn("com.horizon.logoss10ultra.debug", build.split("applicationIdSuffix")[0])
+
+    def test_actions_checkout_initializes_the_repository_sha256_object_format(self):
+        for path in (
+            ".github/workflows/documentation-validation.yml",
+            ".github/workflows/android-validation.yml",
+            ".github/workflows/import-legacy-history.yml",
+            ".github/workflows/android-debug-apk.yml",
+        ):
+            content = (ROOT / path).read_text()
+            with self.subTest(path=path):
+                self.assertIn('GIT_CONFIG_COUNT: "1"', content)
+                self.assertIn("GIT_CONFIG_KEY_0: init.defaultObjectFormat", content)
+                self.assertIn("GIT_CONFIG_VALUE_0: sha256", content)
