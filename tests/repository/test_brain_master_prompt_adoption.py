@@ -30,3 +30,28 @@ class AdoptionTests(unittest.TestCase):
         self.assertIn('applicationId = "com.horizon.logoss10ultra"', build)
         self.assertIn('applicationIdSuffix = ".debug"', build)
         self.assertNotIn("android.permission.INTERNET", manifest)
+
+    def test_android_workflows_pin_all_actions_and_gate_build(self):
+        import re
+        docs = (ROOT / ".github/workflows/documentation-validation.yml").read_text()
+        source = (ROOT / ".github/workflows/android-validation.yml").read_text()
+        debug = (ROOT / ".github/workflows/android-debug-apk.yml").read_text()
+        history = (ROOT / ".github/workflows/import-legacy-history.yml").read_text()
+        for workflow in (docs, source, debug, history):
+            revisions = re.findall(r"^\s*uses: [^\s]+@([^\s]+)$", workflow, re.MULTILINE)
+            self.assertTrue(revisions)
+            for revision in revisions:
+                self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        self.assertIn("READY_FOR_BUILD_COMMAND", debug)
+        self.assertIn("Import Status: VERIFIED", debug)
+        self.assertIn("cmp ", debug)
+        self.assertIn("mismatched algorithms", history)
+
+    def test_local_only_manifest_and_debug_identity(self):
+        manifest = (ROOT / "app/src/main/AndroidManifest.xml").read_text()
+        build = (ROOT / "app/build.gradle.kts").read_text()
+        for permission in ("android.permission.INTERNET", "android.permission.BLUETOOTH", "android.permission.ACCESS_WIFI_STATE"):
+            self.assertNotIn(permission, manifest)
+        self.assertIn('applicationIdSuffix = ".debug"', build)
+        self.assertNotIn("signingConfig", build)
+        self.assertNotIn("com.horizon.logoss10ultra.debug", build.split("applicationIdSuffix")[0])

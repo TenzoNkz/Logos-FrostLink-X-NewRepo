@@ -18,10 +18,16 @@
 
 ## Pinned toolchain
 
-- AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Gradle 9.8.1, Compose BOM 2026.12.00.
+- AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00.
 - JDK 17, compileSdk 37, targetSdk 36, minSdk 26.
-- Gradle 9.8.1 binary distribution SHA-256: `dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`.
-- Gradle 9.8.1 wrapper JAR SHA-256: `3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98`.
+- Gradle 9.9.4 binary distribution SHA-256: `b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b`.
+- Gradle 9.9.4 upstream wrapper Git blob SHA-1: `51cbd2a6f8121b2ce12daf979b128058fb9672ee`; repository SHA-256 blob: `1b43385eec8379bc010ebdc71d8d400c2fb03c2c40c2ac34abb601d2bf85db93`.
+
+## Current migration gate
+
+- Exact-SHA Documentation Validation and Android Source Validation workflows are added in this migration.
+- Full legacy history import is BLOCKED: source Git uses SHA-1 object format, successor Git uses SHA-256; cross-format fetch is rejected. No non-squashed subtree or ancestor proof is currently possible, and no snapshot/squash/rewrite is authorized.
+- Build App remains blocked until a separately approved compatible history-preservation solution and successful exact-SHA Source Validation are available.
 
 ## Required terminal evidence
 

@@ -10,7 +10,7 @@ The reducer preserves the legacy invariants: Peltier OFF forces output to zero; 
 
 ## Build
 
-Requirements: JDK 17 and Android SDK platform 37. Gradle Wrapper 9.8.1 verifies the official SHA-256 distribution checksum. Version catalog pins AGP 9.4.1, Kotlin 2.5.0 and Compose BOM 2026.12.00.
+Requirements: JDK 17 and Android SDK platform 37. Gradle Wrapper 9.9.4 verifies the official SHA-256 distribution checksum (b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b). Wrapper JAR bytes are sourced from upstream Gradle tag v9.9.4. Version catalog pins AGP 9.4.1, Kotlin 2.5.0 and Compose BOM 2026.12.00.
 
 ```bash
 ./gradlew --no-daemon lint testDebugUnitTest assembleDebug

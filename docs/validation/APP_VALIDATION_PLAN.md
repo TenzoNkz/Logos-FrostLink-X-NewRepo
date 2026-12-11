@@ -5,7 +5,7 @@
 - Python repository checker unit tests.
 - Required layout, source-contract and no-hardware-permission checks.
 - Internal Markdown relative links/fragments and tracked inventory.
-- Official Gradle wrapper JAR SHA-256 and Gradle 9.8.1 distribution checksum.
+- Official Gradle v9.9.4 wrapper JAR source object and Gradle distribution SHA-256 checksum.
 - Version catalog contains pinned stable versions.
 
 ## Android Source Validation
@@ -19,3 +19,7 @@ Build task becomes READY only after source validation SUCCESS on its recorded so
 ## History import
 
 Pinned gitleaks scans all reachable source Git history and imported LFS payloads. Verify every LFS object, non-squashed source-main ancestry, exact archive subtree tree SHA, full commit count and namespaced tag parity. Secret/object uncertainty blocks only the import stage.
+
+## History import blocker
+
+The legacy repository uses SHA-1 Git objects (40-character IDs) and the successor repository uses SHA-256 Git objects (64-character IDs). Git rejects direct cross-format fetch with a mismatched-algorithms error. Therefore the package-required same-source-commit ancestry proof and non-squashed subtree import cannot be satisfied in the current repository configuration. Do not snapshot, squash or rewrite legacy history. A separate owner-approved preservation design is required.
