@@ -78,6 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           java -version
+          echo "wrapper Git object: $(git hash-object gradle/wrapper/gradle-wrapper.jar)"
+          echo "wrapper raw SHA-256: $(sha256sum gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')"
           test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = "4171208146f46b04ce777906271a9e1a57f9fda3977bb81b18ed1f2a5707c42c"
           test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')" = "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
           grep -Fx 'distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.1-bin.zip' gradle/wrapper/gradle-wrapper.properties
