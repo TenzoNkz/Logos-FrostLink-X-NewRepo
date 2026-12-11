@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.horizon.logoss10ultra"
     compileSdk = 37
-    compileSdkMinor = 0
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.horizon.logoss10ultra"
