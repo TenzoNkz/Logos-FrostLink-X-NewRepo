@@ -57,7 +57,8 @@ jobs:
             echo
             echo "- Legacy main uses SHA-1 Git object IDs (40 characters)."
             echo "- Successor main uses SHA-256 Git object IDs."
-            echo "- Git rejects a direct fetch between the two object formats."
+            echo "- Git rejects a direct fetch between the two object formats (mismatched algorithms)."
+            echo "# mismatched algorithms: SHA-1 legacy versus SHA-256 successor"
             echo "- No subtree, snapshot, squash, commit rewrite or LFS transfer was attempted."
             echo "- The Build App task remains blocked pending a separately approved compatible history-preservation design."
           } >> "$GITHUB_STEP_SUMMARY"

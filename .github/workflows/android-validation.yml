@@ -45,12 +45,16 @@ jobs:
       GIT_CONFIG_VALUE_0: sha256
     timeout-minutes: 55
     steps:
-      - name: Checkout exact source revision
+      - name: Checkout event branch with full SHA-256 history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.sha }}
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify exact triggering commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - name: Set up JDK 17
         uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
         with:

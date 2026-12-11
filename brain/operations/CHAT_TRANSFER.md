@@ -1,6 +1,6 @@
 # Active Checkpoint — Logos FrostLink X
 
-Only content between the markers below authorizes current work. Superseded records remain history.
+Only content between the markers below authorizes current work. Superseded records remain history.\n\nCanonical Parent Master Prompt Standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Ordinary owner requests are compiled internally; compilation does not grant task scope.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 ## LOGOS-FROSTLINK-ANDROID-MIGRATION-001 — IN_PROGRESS
