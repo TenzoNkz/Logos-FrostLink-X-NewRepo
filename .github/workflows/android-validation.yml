@@ -14,7 +14,6 @@ on:
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/android-validation.yml"
-      - ".github/workflows/import-legacy-history.yml"
   pull_request:
     branches: [main]
     paths:
@@ -29,7 +28,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: frostlink-source-validation-${{ github.ref }}
@@ -70,9 +68,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "${SDKMANAGER}" "platforms;android-37.2" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
+          "$SDKMANAGER" "platforms;android-37.2" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Verify official Gradle wrapper and distribution
         shell: bash
         run: |
@@ -92,8 +90,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "no" | "${ANDROID_HOME}/cmdline-tools/latest/bin/avdmanager" create avd --force --name frostlink-api36 --package "system-images;android-36;google_apis;x86_64" --device pixel_2
-          "${ANDROID_HOME}/emulator/emulator" -avd frostlink-api36 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/frostlink-emulator.log 2>&1 &
+          echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name frostlink-api36 --package "system-images;android-36;google_apis;x86_64" --device pixel_2
+          "$ANDROID_HOME/emulator/emulator" -avd frostlink-api36 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/frostlink-emulator.log 2>&1 &
           adb wait-for-device
           for attempt in $(seq 1 90); do
             booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
@@ -103,15 +101,3 @@ jobs:
           test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
       - name: Run Compose instrumentation tests
         run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
-      - name: Dispatch history compatibility preflight
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SOURCE_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          SOURCE_JOB=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs" --jq '.jobs[] | select(.name == "validate") | .id' | head -n1)
-          test -n "$SOURCE_JOB"
-          gh workflow run import-legacy-history.yml --ref main -f source_sha="$SOURCE_SHA" -f source_validation_run="${GITHUB_RUN_ID}" -f source_validation_job="$SOURCE_JOB"
-          echo "Source Validation is independent. Debug build remains blocked unless history status becomes VERIFIED." >> "$GITHUB_STEP_SUMMARY"

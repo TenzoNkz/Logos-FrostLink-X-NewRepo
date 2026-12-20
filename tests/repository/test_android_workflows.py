@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class AndroidWorkflowContractTests(unittest.TestCase):
+    def _read(self, relative: str) -> str:
+        return (ROOT / relative).read_text(encoding="utf-8")
+
+    def test_source_validation_does_not_dispatch_or_require_legacy_history(self):
+        workflow = self._read(".github/workflows/android-validation.yml")
+        self.assertNotIn("actions: write", workflow)
+        self.assertNotIn("gh workflow run import-legacy-history.yml", workflow)
+        self.assertNotIn("Dispatch history compatibility preflight", workflow)
+        self.assertNotIn(".github/workflows/import-legacy-history.yml", workflow)
+
+    def test_debug_apk_starts_only_from_successful_main_source_validation_event(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("workflow_run:", workflow)
+        self.assertIn('workflows: ["FrostLink X — Android Source Validation"]', workflow)
+        self.assertIn("branches: [main]", workflow)
+        self.assertIn("types: [completed]", workflow)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", workflow)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'", workflow)
+        self.assertIn("github.event.workflow_run.head_sha", workflow)
+        self.assertNotIn("workflow_dispatch:", workflow)
+        self.assertNotIn("inputs.source_sha", workflow)
+
+    def test_debug_requires_exact_successful_documentation_validation_on_same_sha(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("documentation-validation.yml/runs", workflow)
+        self.assertIn("select(.head_sha ==", workflow)
+        self.assertIn('.conclusion == "success"', workflow)
+        self.assertIn("sleep 30", workflow)
+        self.assertIn("seq 1 20", workflow)
+        self.assertIn("DOC_RUN", workflow)
+        self.assertIn("DOC_JOB", workflow)
+        self.assertIn("Documentation Validation run/job/result", workflow)
+
+    def test_debug_waits_for_one_exact_ready_task_with_source_and_docs_provenance(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("seq 1 30", workflow)
+        self.assertIn("sleep 30", workflow)
+        self.assertIn("READY_FOR_BUILD_COMMAND", workflow)
+        self.assertIn("Exact source SHA", workflow)
+        self.assertIn("Exact source tree SHA", workflow)
+        self.assertIn("Source Validation run/job/result", workflow)
+        self.assertIn("Documentation Validation run/job/result", workflow)
+        self.assertIn("git merge-base --is-ancestor", workflow)
+
+    def test_duplicate_source_events_do_not_create_duplicate_apk_artifacts(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("frostlink-debug-apk-", workflow)
+        self.assertIn("github.event.workflow_run.head_sha", workflow)
+        self.assertIn("actions/artifacts?per_page=100", workflow)
+        self.assertIn("refusing a duplicate build", workflow)
+
+    def test_debug_artifact_checks_identity_count_size_hash_and_round_trip(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("com.horizon.logoss10ultra.debug", workflow)
+        self.assertIn("grep -c .", workflow)
+        self.assertIn("sha256sum", workflow)
+        self.assertIn('cmp "$APK_PATH" "$DOWNLOADED"', workflow)
+        self.assertIn("retention-days: 7", workflow)
+
+    def test_all_direct_actions_remain_pinned_to_full_commit_shas(self):
+        for relative in (
+            ".github/workflows/android-validation.yml",
+            ".github/workflows/android-debug-apk.yml",
+            ".github/workflows/documentation-validation.yml",
+        ):
+            workflow = self._read(relative)
+            for action in re.findall(r"(?m)^\s+uses:\s*([^\s]+)", workflow):
+                self.assertRegex(action, r"^[^@]+@[0-9a-f]{40}$", f"{relative}: {action}")
+
+    def test_history_request_remains_owner_decision_and_no_import_action_is_enabled(self):
+        request = self._read("archive/import-request.md")
+        workflow = self._read(".github/workflows/android-validation.yml")
+        debug = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn("- Import Status: WAITING_OWNER_DECISION", request)
+        self.assertIn("No import, snapshot, squash, history rewrite or legacy repository mutation is authorized", request)
+        self.assertNotIn("Import Status: VERIFIED", debug)
+        self.assertNotIn("import-legacy-history.yml", workflow)
+
+    def test_local_simulator_remains_offline_and_debug_identity_is_separate(self):
+        readme = self._read("README.md")
+        manifest = self._read("app/src/main/AndroidManifest.xml")
+        app_gradle = self._read("app/build.gradle.kts")
+        self.assertIn("local-only simulator", readme)
+        self.assertIn("SIM °C", readme)
+        self.assertIn("SIM W", readme)
+        self.assertNotIn("android.permission.INTERNET", manifest)
+        self.assertNotIn("android.permission.BLUETOOTH", manifest)
+        self.assertIn('applicationIdSuffix = ".debug"', app_gradle)
+        self.assertNotIn("signingConfig", app_gradle)
+
+
+if __name__ == "__main__":
+    unittest.main()

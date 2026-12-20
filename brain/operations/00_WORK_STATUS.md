@@ -1,36 +1,36 @@
 # Current Work Status — Logos FrostLink X
 
-## Current migration — IN_PROGRESS
+## Parent execution — BRAIN-JE-LOGOS-UNBLOCK-002 — IN_PROGRESS — 2026-12-20
 
-| Field | Value |
+| Field | Current verified state |
 |---|---|
-| Legacy source | `TenzoNkz/Logos-S10-App` |
-| Successor | `TenzoNkz/Logos-FrostLink-X-NewRepo` |
-| Owner scaffold | `3311502b1730ffa4078cc3d4063fc23cf08ff714df741b92bfe60b261489ff75` |
-| Simulator correction | `7aebd7c7cfc7498ea213e1b4de74c50a1c9e293629cbbe35e80e317d3c257b73` |
-| Code work | IN_PROGRESS — finish governance/workflows/import and validate |
-| History import | PENDING — `archive/legacy/Logos-S10-App/` |
-| Android Source Validation | NOT RUN on final imported source SHA |
-| CODE_WORK_PACKAGE | IN_PROGRESS — `LOGOS-FROSTLINK-ANDROID-MIGRATION-001` |
-| BUILD_APP_TASK | BLOCKED_UNTIL_SOURCE_VALIDATION — `LOGOS-FROSTLINK-ANDROID-DEBUG-001` |
+| Legacy source | TenzoNkz/Logos-S10-App — read-only authority |
+| Successor | TenzoNkz/Logos-FrostLink-X-NewRepo |
+| Parent package | BRAIN-JE-LOGOS-UNBLOCK-002 — direct-main exact-path coordinated execution |
+| Previous child CODE_WORK_PACKAGE | LOGOS-FROSTLINK-ANDROID-MIGRATION-001 superseded only within this Parent package's exact Stage D scope; preserve its implementation and evidence history |
+| Current Code phase | Stage D — complete local-only Kotlin/Compose simulator migration, governance and workflow correction |
+| History import | WAITING_OWNER_DECISION; excluded from this package; no import/snapshot/squash/rewrite or import-workflow dispatch |
+| Android Source Validation | Fresh exact-main SHA validation pending; prior run 48848147869 was CANCELLED before instrumentation |
+| Documentation Validation | Fresh exact-main SHA success required |
+| BUILD_APP_TASK | LOGOS-FROSTLINK-ANDROID-DEBUG-001 — BLOCKED pending same-SHA source/docs evidence and exact READY record |
 | Production Release | NOT AUTHORIZED |
-| App boundary | Local-only simulator; offline; no device or physical interfaces |
+| App boundary | Offline local-only simulator; exactly Control and Lighting; no BLE/network/device/physical interfaces |
 
-## Pinned toolchain
+## Pinned toolchain — verified against live build files
 
-- AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00.
-- JDK 17, compileSdk 37, targetSdk 36, minSdk 26.
-- Gradle 9.9.4 binary distribution SHA-256: `b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b`.
-- Gradle 9.9.4 upstream wrapper Git blob SHA-1: `51cbd2a6f8121b2ce12daf979b128058fb9672ee`; repository SHA-256 blob: `1b43385eec8379bc010ebdc71d8d400c2fb03c2c40c2ac34abb601d2bf85db93`.
+- AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Compose BOM 2026.12.00, Gradle Wrapper 9.8.1.
+- JDK 17, compileSdk 37.2, targetSdk 36, minSdk 26, build tools 36.0.0.
+- Gradle 9.8.1 binary distribution SHA-256: dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f.
+- The existing Wrapper JAR remains byte-identical; the source workflow pins its Git object and raw SHA-256 and verifies the distribution checksum.
 
-## Current migration gate
+## Migration validation and delivery gates
 
-- Exact-SHA Documentation Validation and Android Source Validation workflows are added in this migration.
-- Full legacy history import is BLOCKED: source Git uses SHA-1 object format, successor Git uses SHA-256; cross-format fetch is rejected. No non-squashed subtree or ancestor proof is currently possible, and no snapshot/squash/rewrite is authorized.
-- Build App remains blocked until a separately approved compatible history-preservation solution and successful exact-SHA Source Validation are available.
+- Android Source Validation must succeed on the exact source commit and tree; it runs lint, unit tests, Debug compilation and Compose instrumentation on an API 36 emulator.
+- Documentation Validation must succeed on the same source commit.
+- The guarded Debug workflow is triggered only by a successful workflow_run from Android Source Validation on main. It derives SHA/run/job from the event, waits at most 10 minutes for same-SHA Docs Validation and 15 minutes for a READY task bound to the same SHA/tree and both successful run/job pairs.
+- APK acceptance is exactly one .debug APK, uploaded once, downloaded, size/hash verified and byte-for-byte compared. No Production Release, signing, AAB, store publication, history import or physical validation.
 
-## Required terminal evidence
+## History preservation decision
 
-- History import: source main SHA is an ancestor, archive tree matches source tree, complete commit count and namespaced tags are recorded, gitleaks/LFS checks pass.
-- Documentation Validation and Android Source Validation: terminal SUCCESS on final main source commit and tree.
-- Build App: READY only after Source Validation; artifact is exactly one APK, downloaded and byte-for-byte round-trip verified, with artifact ID, byte size and SHA-256 recorded.
+- archive/legacy/Logos-S10-App/ remains reserved and empty.
+- History import remains WAITING_OWNER_DECISION because legacy Git uses SHA-1 object IDs and this successor uses SHA-256. That unresolved history choice does not block native source validation or the separately gated Debug APK.
