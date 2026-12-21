@@ -158,5 +158,34 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("signingConfig", app_gradle)
 
 
+    def test_stable_androidx_pins_match_the_supported_toolchain(self):
+        catalog = self._read("gradle/libs.versions.toml")
+        wrapper = self._read("gradle/wrapper/gradle-wrapper.properties")
+        for expected in (
+            'coreKtx = "1.20.0"',
+            'activityCompose = "1.13.1"',
+            'agp = "9.4.1"',
+            'kotlin = "2.5.0"',
+            'composeBom = "2026.12.00"',
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, catalog)
+        self.assertNotIn("lifecycle =", catalog)
+        self.assertNotIn("coroutines =", catalog)
+        self.assertIn("gradle-9.8.1-bin.zip", wrapper)
+        self.assertIn(
+            "distributionSha256Sum=dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f",
+            wrapper,
+        )
+
+    def test_debug_ready_gate_targets_the_new_dependency_refresh_task(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn(
+            'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002"',
+            workflow,
+        )
+        self.assertNotIn("LOGOS-FROSTLINK-ANDROID-DEBUG-001", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
