@@ -42,6 +42,15 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn("DOC_JOB", workflow)
         self.assertIn("Documentation Validation run/job/result", workflow)
 
+    def test_debug_workflow_uses_jq_args_for_sha_and_artifact_name_filters(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        self.assertIn('--arg sha "$SOURCE_SHA"', workflow)
+        self.assertIn('--jq \'.workflow_runs[] | select(.head_sha == $sha', workflow)
+        self.assertIn('--arg name "$ARTIFACT_NAME"', workflow)
+        self.assertIn('--jq \'.artifacts[] | select(.name == $name', workflow)
+        self.assertNotIn('\\\\\\\"$SOURCE_SHA', workflow)
+        self.assertNotIn('\\\\\\\"$ARTIFACT_NAME', workflow)
+
     def test_debug_waits_for_one_exact_ready_task_with_source_and_docs_provenance(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
         self.assertIn("seq 1 30", workflow)
