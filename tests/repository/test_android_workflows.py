@@ -97,6 +97,23 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn("if: always()", workflow)
         self.assertIn("adb kill-server", workflow)
 
+    def test_avd_creation_uses_explicit_home_and_verifies_metadata(self):
+        workflow = self._read(".github/workflows/android-validation.yml")
+        self.assertIn('avd_home="$HOME/.android/avd"', workflow)
+        self.assertIn('export ANDROID_AVD_HOME="$avd_home"', workflow)
+        self.assertIn('--path "$avd_path"', workflow)
+        self.assertIn('test -s "$avd_home/frostlink-api36.ini"', workflow)
+        self.assertIn('test -s "$avd_path/config.ini"', workflow)
+        self.assertIn('emulator -list-avds', workflow)
+
+    def test_every_adb_boot_diagnostic_and_cleanup_call_is_bounded(self):
+        workflow = self._read(".github/workflows/android-validation.yml")
+        self.assertIn("timeout --signal=TERM --kill-after=2s 8s adb shell getprop sys.boot_completed", workflow)
+        self.assertIn("timeout 10s adb devices -l", workflow)
+        self.assertIn("timeout 20s adb -s emulator-5554 logcat -d -t 3000", workflow)
+        self.assertIn("timeout 10s cat /tmp/frostlink-emulator.log", workflow)
+        self.assertIn("timeout 10s adb kill-server", workflow)
+
     def test_local_simulator_remains_offline_and_debug_identity_is_separate(self):
         readme = self._read("README.md")
         manifest = self._read("app/src/main/AndroidManifest.xml")

@@ -12,6 +12,8 @@
 
 On the exact main source SHA, run JDK 17, Gradle wrapper, lint, deterministic unit tests, debug compilation and emulator instrumentation. Record source commit/tree, workflow run/job and exact results. Do not promote Build App from a failed/different SHA.
 
+The emulator job sets an explicit ANDROID_AVD_HOME and AVD data path, verifies both the metadata INI and config.ini before launch, bounds adb wait-for-device and each boot-property request independently, bounds failure diagnostics, and always terminates the emulator and ADB.
+
 ## Build App
 
 Build task becomes READY only after source validation SUCCESS on its recorded source SHA/tree and successful history import. Build the Debug variant only. Verify applicationId suffix .debug, exactly one non-empty APK, byte size and SHA-256; upload it, download it and compare byte-for-byte. Record artifact ID/name/run/job/source SHA/tree/size/SHA-256. No Release/AAB/signing/store/device install.

@@ -86,31 +86,43 @@ jobs:
           ./gradlew --version
       - name: Run Android lint, unit tests and Debug compilation
         run: ./gradlew --no-daemon --stacktrace lint testDebugUnitTest assembleDebug
-      - name: Create API 36 emulator with bounded readiness and boot deadlines
+      - name: Create API 36 emulator with explicit AVD home and finite deadlines
         shell: bash
         run: |
           set -euo pipefail
-          echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name frostlink-api36 --package "system-images;android-36;google_apis;x86_64" --device pixel_2
-          "$ANDROID_HOME/emulator/emulator" -avd frostlink-api36 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/frostlink-emulator.log 2>&1 &
+          avd_home="$HOME/.android/avd"
+          avd_path="$avd_home/frostlink-api36.avd"
+          mkdir -p "$avd_home"
+          export ANDROID_AVD_HOME="$avd_home"
+          echo "ANDROID_AVD_HOME=$avd_home" >> "$GITHUB_ENV"
+          printf 'no\n' | timeout --signal=TERM --kill-after=10s 120s "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name frostlink-api36 --package "system-images;android-36;google_apis;x86_64" --device pixel_2 --path "$avd_path"
+          test -s "$avd_home/frostlink-api36.ini"
+          test -s "$avd_path/config.ini"
+          timeout 10s "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx "frostlink-api36"
+          "$ANDROID_HOME/emulator/emulator" -avd frostlink-api36 -datadir "$avd_path" -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/frostlink-emulator.log 2>&1 &
           echo "$!" > /tmp/frostlink-emulator.pid
-          adb start-server
+          timeout 15s adb start-server
           timeout --signal=TERM --kill-after=10s 300s adb wait-for-device
           boot_deadline=$((SECONDS + 600))
-          while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; do
-            if [ "$SECONDS" -ge "$boot_deadline" ]; then
-              echo "Android emulator did not complete boot before the 600-second deadline."
-              exit 1
-            fi
+          booted=""
+          while [ "$SECONDS" -lt "$boot_deadline" ]; do
+            booted="$(timeout --signal=TERM --kill-after=2s 8s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            [ "$booted" = "1" ] && break
             sleep 2
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          if [ "$booted" != "1" ]; then
+            echo "Android emulator did not complete boot before the 600-second deadline."
+            timeout 10s cat /tmp/frostlink-emulator.log || true
+            exit 1
+          fi
+          test "$(timeout --signal=TERM --kill-after=2s 8s adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
       - name: Capture emulator and device diagnostics on failure
         if: failure()
         shell: bash
         run: |
-          adb devices -l || true
+          timeout 10s adb devices -l || true
           timeout 20s adb -s emulator-5554 logcat -d -t 3000 || true
-          cat /tmp/frostlink-emulator.log || true
+          timeout 10s cat /tmp/frostlink-emulator.log || true
       - name: Run Compose instrumentation tests
         run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
       - name: Stop emulator and ADB
@@ -123,4 +135,4 @@ jobs:
             kill "$emulator_pid" 2>/dev/null || true
             wait "$emulator_pid" 2>/dev/null || true
           fi
-          adb kill-server || true
+          timeout 10s adb kill-server || true
