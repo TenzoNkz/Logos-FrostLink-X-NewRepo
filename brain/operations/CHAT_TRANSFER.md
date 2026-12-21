@@ -88,13 +88,13 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004
 
-- Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
+- Status: READY_FOR_BUILD_COMMAND
 - Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
-- Exact source SHA: PENDING.
-- Exact source tree SHA: PENDING.
-- Source Validation run/job/result: PENDING.
-- Documentation Validation run/job/result: PENDING.
-- Debug Build run/job/result: PENDING.
+- Exact source SHA: a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158.
+- Exact source tree SHA: 94d1b9fe0c7a741c58bb73d8e284ce88452fd2311e76ca132c3cf35248c15cd4.
+- Source Validation run/job/result: 50755937298 / 156623600711 / SUCCESS.
+- Documentation Validation run/job/result: 50755937332 / 156623469334 / SUCCESS.
+- Debug Build run/job/result: PENDING — guarded workflow_run from the validated source event.
 - Build authorization: DEPENDENT_CODE_FULL_BUILD — one non-publishing Debug APK only.
 - WRITE_SCOPE: NONE.
 - MAX_REPAIR_CYCLES: 0.
@@ -102,4 +102,5 @@ Only content between the markers below authorizes current work. Superseded recor
 - Task 001 remains immutable completed artifact history and is not evidence for this dependency refresh.
 - History import remains WAITING_OWNER_DECISION; no import or history rewrite is performed. Product remains offline SIM-only, exactly Control and Lighting, no network/BLE/device/hardware.
 
+ - API 36 Compose instrumentation: SUCCESS (not skipped); emulator boot and cleanup: SUCCESS; instrumentation report upload: SUCCESS.
 <!-- ACTIVE_CHECKPOINT_END -->
