@@ -34,7 +34,9 @@ class AndroidWorkflowContractTests(unittest.TestCase):
     def test_debug_requires_exact_successful_documentation_validation_on_same_sha(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
         self.assertIn("documentation-validation.yml/runs", workflow)
-        self.assertIn("select(.head_sha ==", workflow)
+        self.assertIn(".head_sha, .head_branch, .event, .id", workflow)
+        self.assertIn("$1 == source_sha && $2 == \"main\" && $3 == \"push\"", workflow)
+        self.assertIn("awk -F", workflow)
         self.assertIn('.conclusion == "success"', workflow)
         self.assertIn("sleep 30", workflow)
         self.assertIn("seq 1 20", workflow)
@@ -44,9 +46,10 @@ class AndroidWorkflowContractTests(unittest.TestCase):
 
     def test_debug_workflow_filters_sha_and_artifact_names_without_unsupported_gh_api_flags(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
-        self.assertIn(" | @tsv", workflow)
-        self.assertIn("awk -F '\\\\t' -v source_sha=\"$SOURCE_SHA\"", workflow)
-        self.assertIn("awk -F '\\\\t' -v artifact_name=\"$ARTIFACT_NAME\"", workflow)
+        self.assertEqual(2, workflow.count(" | @tsv"))
+        self.assertEqual(2, workflow.count("awk -F"))
+        self.assertIn('-v source_sha="$SOURCE_SHA"', workflow)
+        self.assertIn('-v artifact_name="$ARTIFACT_NAME"', workflow)
         self.assertIn('$1 == source_sha && $2 == "main" && $3 == "push"', workflow)
         self.assertIn('$1 == artifact_name { print $2; exit }', workflow)
         self.assertNotIn("--arg sha", workflow)
