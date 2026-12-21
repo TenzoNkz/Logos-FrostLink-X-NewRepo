@@ -1,3 +1,11 @@
+## DEC-BRAIN-031 — repository-scoped FrostLink X Agent projection
+
+- Local Agent prompt/state added: `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`.
+- Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat was created.
+- Existing Debug-004 and related source/dependency tasks remain COMPLETED; consumed failures remain immutable. History import remains WAITING_OWNER_DECISION.
+- Product remains offline/local SIM-only, exactly Control and Lighting; no BLE/network/USB/serial/GPIO/device/actuator/Firmware or physical operation was part of this adoption.
+- Three ChatGPT Child conversations and their maximum-10 counters remain unchanged.
+
 ## Current Debug recovery projection — LOGOS-FROSTLINK-ANDROID-DEBUG-004 — COMPLETED
 
 - Task 004 is COMPLETED — DEBUG_APK_ARTIFACT_VERIFIED. Source e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1; tree e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4; Docs 50756864325 / 156626466514 SUCCESS; Android Source 50756864362 / 156626466304 SUCCESS; Debug 50757412350 / 156628263136 SUCCESS. Application ID com.horizon.logoss10ultra.debug; exactly one APK, 20013134 bytes, SHA-256 7f19891c397a2c69ba7d85ba1642a3ce58ef40a7fc0e97d1fc00e4a380397a86; artifact 17419176206, archive 19448711 bytes, SHA-256 f3464e98aed135e8d0c7354799e0503ab13c5549927171f5a37dae9e467ae16b; visibility, download-by-ID and cmp SUCCESS. Prior source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158 had Docs 50755937332 / 156623469334 and Source 50755937298 / 156623600711 SUCCESS, including API36 Compose instrumentation. Its guarded Debug event 50756440916 / 156625094602 is immutable FAILED at DOC_JOB lookup exit 141; no build/artifact was reached.
