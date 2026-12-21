@@ -111,6 +111,8 @@ jobs:
           adb devices -l || true
           timeout 20s adb -s emulator-5554 logcat -d -t 3000 || true
           cat /tmp/frostlink-emulator.log || true
+      - name: Run Compose instrumentation tests
+        run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
       - name: Stop emulator and ADB
         if: always()
         shell: bash
@@ -122,5 +124,3 @@ jobs:
             wait "$emulator_pid" 2>/dev/null || true
           fi
           adb kill-server || true
-      - name: Run Compose instrumentation tests
-        run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
