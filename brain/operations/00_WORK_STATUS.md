@@ -1,3 +1,14 @@
+## Parent dependency refresh — BRAIN-JE-LOGOS-ANDROIDX-REFRESH-001 — IN_PROGRESS
+
+| Field | Current state |
+|---|---|
+| Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-002 — BLOCKED pending same-SHA Docs + Android Source Validation |
+| Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
+| Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
+| Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
+| Product / safety boundary | Offline SIM-only; exactly Control and Lighting; history import WAITING_OWNER_DECISION; no Release or physical operation |
+
 # Current Work Status — Logos FrostLink X
 
 ## Parent execution — BRAIN-JE-LOGOS-UNBLOCK-002 — COMPLETED — 2026-12-21
