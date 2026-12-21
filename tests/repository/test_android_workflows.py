@@ -46,8 +46,8 @@ class AndroidWorkflowContractTests(unittest.TestCase):
 
     def test_debug_workflow_filters_sha_and_artifact_names_without_unsupported_gh_api_flags(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
-        self.assertEqual(2, workflow.count(" | @tsv"))
-        self.assertEqual(2, workflow.count("awk -F"))
+        self.assertEqual(3, workflow.count(" | @tsv"))
+        self.assertEqual(3, workflow.count("awk -F"))
         self.assertIn('-v source_sha="$SOURCE_SHA"', workflow)
         self.assertIn('-v artifact_name="$ARTIFACT_NAME"', workflow)
         self.assertIn('$1 == source_sha && $2 == "main" && $3 == "push"', workflow)
