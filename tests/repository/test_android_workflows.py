@@ -114,7 +114,7 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         workflow = self._read(".github/workflows/android-validation.yml")
         self.assertIn("timeout --signal=TERM --kill-after=2s 8s adb shell getprop sys.boot_completed", workflow)
         self.assertIn("timeout 10s adb devices -l", workflow)
-        self.assertIn("timeout 20s adb -s emulator-5554 logcat -d -t 3000", workflow)
+        self.assertIn("timeout 20s adb -s emulator-5554 logcat -d -t 6000", workflow)
         self.assertIn("timeout 10s cat /tmp/frostlink-emulator.log", workflow)
         self.assertIn("timeout 10s adb kill-server", workflow)
 
