@@ -88,13 +88,13 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
 - Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
-- Exact source SHA: a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158.
-- Exact source tree SHA: 94d1b9fe0c7a741c58bb73d8e284ce88452fd2311e76ca132c3cf35248c15cd4.
-- Source Validation run/job/result: 50755937298 / 156623600711 / SUCCESS.
-- Documentation Validation run/job/result: 50755937332 / 156623469334 / SUCCESS.
-- Debug Build run/job/result: PENDING — guarded workflow_run from the validated source event.
+- Exact source SHA: PENDING.
+- Exact source tree SHA: PENDING.
+- Source Validation run/job/result: PENDING.
+- Documentation Validation run/job/result: PENDING.
+- Debug Build run/job/result: PENDING.
 - Build authorization: DEPENDENT_CODE_FULL_BUILD — one non-publishing Debug APK only.
 - WRITE_SCOPE: NONE.
 - MAX_REPAIR_CYCLES: 0.
@@ -103,4 +103,7 @@ Only content between the markers below authorizes current work. Superseded recor
 - History import remains WAITING_OWNER_DECISION; no import or history rewrite is performed. Product remains offline SIM-only, exactly Control and Lighting, no network/BLE/device/hardware.
 
  - API 36 Compose instrumentation: SUCCESS (not skipped); emulator boot and cleanup: SUCCESS; instrumentation report upload: SUCCESS.
+- Previous validation attempt on source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158: Docs 50755937332 / 156623469334 SUCCESS; Source 50755937298 / 156623600711 SUCCESS with API36 Compose instrumentation SUCCESS.
+- Previous guarded Debug event 50756440916 / job 156625094602: immutable FAILED at Documentation job-ID lookup, exit 141; no READY gate/build/artifact reached. Do not retry or reopen this event.
+- Fresh source commit with the DOC_JOB jq repair requires fresh same-SHA Docs and Source validation before task004 can return to READY.
 <!-- ACTIVE_CHECKPOINT_END -->

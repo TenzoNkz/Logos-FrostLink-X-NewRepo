@@ -196,6 +196,15 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         )
         self.assertIn("WRITE_SCOPE: NONE", checkpoint)
 
+    def test_debug_documentation_job_lookup_is_pipefail_safe(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        doc_job_lookup = next(
+            line for line in workflow.splitlines()
+            if line.strip().startswith("DOC_JOB=")
+        )
+        self.assertIn('[.jobs[] | select(.name == "validate" and .conclusion == "success") | .id][0] // empty', doc_job_lookup)
+        self.assertNotIn("| head -n1", doc_job_lookup)
+
     def test_debug_artifact_readiness_is_bounded_and_downloads_by_exact_id(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
         upload = workflow.index("- name: Upload one Debug APK")

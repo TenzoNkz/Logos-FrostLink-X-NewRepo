@@ -1,8 +1,8 @@
 ## Current Debug recovery projection — LOGOS-FROSTLINK-ANDROID-DEBUG-004 — IN_PROGRESS
 
-- Task 004 is READY_FOR_BUILD_COMMAND, linked to LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001. Exact source SHA a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158; tree 94d1b9fe0c7a741c58bb73d8e284ce88452fd2311e76ca132c3cf35248c15cd4; Docs 50755937332 / 156623469334 / SUCCESS; Android Source 50755937298 / 156623600711 / SUCCESS. API 36 Compose instrumentation SUCCESS (not skipped); instrumentation report upload and emulator cleanup SUCCESS.
+- Task 004 is BLOCKED pending fresh exact-SHA Documentation and Android Source Validation after the DOC_JOB workflow repair. Prior source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158 had Docs 50755937332 / 156623469334 and Source 50755937298 / 156623600711 SUCCESS, including API36 Compose instrumentation. Its guarded Debug event 50756440916 / 156625094602 is immutable FAILED at DOC_JOB lookup exit 141; no build/artifact was reached.
 - Task 003 remains immutable FAILED because same-run download/byte comparison did not complete; partial artifact 17415967931 remains historical evidence only. Task 002 remains immutable FAILED — READY-gate timeout / no APK. Task 001 remains completed immutable evidence only.
-- Exact workflow repair: wait no more than 20 × 5 seconds for the current run's non-expired artifact ID/name/run tuple, then download by the immutable artifact ID and retain the one-APK size/hash/byte-identical verification.
+- Exact workflow repairs: use a pipefail-safe jq array selection for the Documentation job ID; wait no more than 20 × 5 seconds for the current run's non-expired artifact ID/name/run tuple, then download by immutable artifact ID and retain one-APK size/hash/byte-identical verification.
 - Dependency pins and toolchain remain unchanged. Product remains offline SIM-only with no BLE/network/device/physical interfaces. History import remains WAITING_OWNER_DECISION.
 
 ## Parent dependency refresh — BRAIN-JE-LOGOS-ANDROIDX-REFRESH-001 — IN_PROGRESS
@@ -10,7 +10,7 @@
 | Field | Current state |
 |---|---|
 | Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
-| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-004 — READY_FOR_BUILD_COMMAND; source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158; tree 94d1b9fe0c7a741c58bb73d8e284ce88452fd2311e76ca132c3cf35248c15cd4; Docs 50755937332 / 156623469334 / SUCCESS; Android Source 50755937298 / 156623600711 / SUCCESS; API 36 Compose instrumentation SUCCESS. Tasks 002/003 remain immutable FAILED; task 001 remains completed history. |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-004 — BLOCKED pending fresh same-SHA Docs and Source Validation after DOC_JOB jq fix. Prior Debug event 50756440916 / 156625094602 immutable FAILED at Docs job lookup exit 141, no build/artifact. Tasks 002/003 remain immutable FAILED; task 001 remains completed history. |
 | Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
 | Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
 | Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
