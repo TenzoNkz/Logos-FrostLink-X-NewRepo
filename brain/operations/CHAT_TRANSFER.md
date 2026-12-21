@@ -18,16 +18,20 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-001
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: COMPLETED — DEBUG_APK_ARTIFACT_VERIFIED
 - Exact source SHA: ac9c4bfefc3cc6ec15fd5d37bcb864fc2db9ccb043f338588a1e0bbd8f4309e8
 - Exact source tree SHA: 22765fc55a683aad73b399394e95a66461799a418288006343286fb0f6e9a083
 - Source Validation run/job/result: 50710279309 / 156479033956 / SUCCESS
 - Documentation Validation run/job/result: 50710279218 / 156479002731 / SUCCESS
-- Operation: non-publishing Android Debug APK only, automatically gated from successful main Source Validation workflow_run.
-- Write scope: NONE for App source; the task's exact metadata fields may be updated after successful validation and artifact evidence.
-- Readiness gate: both validation runs/jobs are terminal SUCCESS on the same exact source SHA; status packet binds the source commit/tree and both run/job IDs.
-- Artifact acceptance: exactly one APK with applicationId com.horizon.logoss10ultra.debug; upload/download one artifact; verify byte size, SHA-256 and byte-for-byte round trip.
-- No Release, signing, AAB, store publication, history import, device install or physical validation.
+- Debug Build run/job/result: 50710690920 / 156480245934 / SUCCESS
+- Debug APK artifact ID/name: 17399608497 / logos-frostlink-x-debug-apk-ac9c4bfefc3cc6ec15fd5d37bcb864fc2db9ccb043f338588a1e0bbd8f4309e8
+- APK applicationId: com.horizon.logoss10ultra.debug
+- APK byte size: 19980178
+- APK SHA-256: 7c88a035e7e27ad61948d188b1fd5a3c47a97922cff2fb4fd8d7a62f6f0e695d
+- Artifact archive byte size / SHA-256: 19420941 / 8af5e821667cb63da852c60c1a0ff1fb35bbc7a7e556749c89b4547bd7ea11d6
+- Artifact round-trip count/size/hash/byte comparison: PASS — exactly one APK; downloaded APK identical via cmp.
+- Operation completed: non-publishing Android Debug APK only. No source tree modification, production signing, Release, AAB or store publication.
+- History import: WAITING_OWNER_DECISION; no legacy history import, snapshot, squash, rewrite or vendored copy performed.
 
 ### History preservation decision
 
