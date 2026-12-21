@@ -1,6 +1,6 @@
 ## Current Debug recovery projection — LOGOS-FROSTLINK-ANDROID-DEBUG-004 — IN_PROGRESS
 
-- Task 004 is READY_FOR_BUILD_COMMAND on exact source SHA e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1, tree e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4; Docs 50756864325 / 156626466514 / SUCCESS; Android Source 50756864362 / 156626466304 / SUCCESS. API36 Compose instrumentation SUCCESS (not skipped), report upload and emulator cleanup SUCCESS. Prior source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158 had Docs 50755937332 / 156623469334 and Source 50755937298 / 156623600711 SUCCESS, including API36 Compose instrumentation. Its guarded Debug event 50756440916 / 156625094602 is immutable FAILED at DOC_JOB lookup exit 141; no build/artifact was reached.
+- Task 004 is COMPLETED — DEBUG_APK_ARTIFACT_VERIFIED. Source e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1; tree e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4; Docs 50756864325 / 156626466514 SUCCESS; Android Source 50756864362 / 156626466304 SUCCESS; Debug 50757412350 / 156628263136 SUCCESS. Application ID com.horizon.logoss10ultra.debug; exactly one APK, 20013134 bytes, SHA-256 7f19891c397a2c69ba7d85ba1642a3ce58ef40a7fc0e97d1fc00e4a380397a86; artifact 17419176206, archive 19448711 bytes, SHA-256 f3464e98aed135e8d0c7354799e0503ab13c5549927171f5a37dae9e467ae16b; visibility, download-by-ID and cmp SUCCESS. Prior source a389e16386704271f63fccdbe7debf997a5cb524c1a5387913b7b7ba09600158 had Docs 50755937332 / 156623469334 and Source 50755937298 / 156623600711 SUCCESS, including API36 Compose instrumentation. Its guarded Debug event 50756440916 / 156625094602 is immutable FAILED at DOC_JOB lookup exit 141; no build/artifact was reached.
 - Task 003 remains immutable FAILED because same-run download/byte comparison did not complete; partial artifact 17415967931 remains historical evidence only. Task 002 remains immutable FAILED — READY-gate timeout / no APK. Task 001 remains completed immutable evidence only.
 - Exact workflow repairs: use a pipefail-safe jq array selection for the Documentation job ID; wait no more than 20 × 5 seconds for the current run's non-expired artifact ID/name/run tuple, then download by immutable artifact ID and retain one-APK size/hash/byte-identical verification.
 - Dependency pins and toolchain remain unchanged. Product remains offline SIM-only with no BLE/network/device/physical interfaces. History import remains WAITING_OWNER_DECISION.
@@ -9,8 +9,8 @@
 
 | Field | Current state |
 |---|---|
-| Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
-| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-004 — READY_FOR_BUILD_COMMAND; source e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1; tree e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4; Docs 50756864325 / 156626466514 / SUCCESS; Android Source 50756864362 / 156626466304 / SUCCESS; API36 Compose instrumentation SUCCESS (not skipped). Prior Debug event 50756440916 / 156625094602 remains immutable FAILED before build. Tasks 002/003 immutable FAILED; task 001 completed history. |
+| Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — COMPLETED |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-004 — COMPLETED — DEBUG_APK_ARTIFACT_VERIFIED; source e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1; tree e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4; Docs 50756864325 / 156626466514 SUCCESS; Android Source 50756864362 / 156626466304 SUCCESS; Debug 50757412350 / 156628263136 SUCCESS; APK 20013134 bytes, SHA-256 7f19891c397a2c69ba7d85ba1642a3ce58ef40a7fc0e97d1fc00e4a380397a86; artifact 17419176206; visibility and byte-identical round trip PASS. Prior Debug event 50756440916 remains immutable FAILED; tasks 002/003 remain immutable FAILED; task 001 remains completed history. |
 | Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
 | Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
 | Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
@@ -61,3 +61,17 @@
 
 - archive/legacy/Logos-S10-App/ remains reserved and empty.
 - History import remains WAITING_OWNER_DECISION because legacy Git uses SHA-1 object IDs and this successor uses SHA-256. That unresolved history choice does not block native source validation or the separately gated Debug APK.
+
+
+## Logos FrostLink AndroidX refresh — terminal closeout
+
+- Code Work Package LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001: COMPLETED.
+- Exact final source SHA/tree: e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1 / e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4.
+- Documentation Validation: 50756864325 / 156626466514 / SUCCESS.
+- Android Source Validation: 50756864362 / 156626466304 / SUCCESS; lint, unit tests, Debug compilation, API 36 Compose instrumentation, instrumentation report upload and emulator cleanup all SUCCESS.
+- Guarded non-publishing Debug: 50757412350 / 156628263136 / SUCCESS.
+- Application ID: com.horizon.logoss10ultra.debug; exactly one APK; 20013134 bytes; SHA-256 7f19891c397a2c69ba7d85ba1642a3ce58ef40a7fc0e97d1fc00e4a380397a86.
+- Artifact 17419176206, name logos-frostlink-x-debug-apk-e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1; archive 19448711 bytes; SHA-256 f3464e98aed135e8d0c7354799e0503ab13c5549927171f5a37dae9e467ae16b.
+- Exact artifact visibility gate SUCCESS; artifact downloaded by ID; exactly one APK; size/hash matched; byte-for-byte cmp SUCCESS.
+- Earlier Debug tasks 002/003 and the first task004 event remain immutable failures; task001 remains completed immutable history. No failed event reused. Legacy history import WAITING_OWNER_DECISION. Product remains offline SIM-only; no network/BLE/device/hardware, release, firmware or physical operation.
+

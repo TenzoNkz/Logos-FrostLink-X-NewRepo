@@ -42,7 +42,7 @@ Only content between the markers below authorizes current work. Superseded recor
 
 - Parent authority: TenzoNkz/Brain-Memory/main, package §13; prior Parent package BRAIN-JE-LOGOS-UNBLOCK-002 is COMPLETED.
 - Previous CODE_WORK_PACKAGE LOGOS-FROSTLINK-ANDROID-MIGRATION-001 and BUILD_APP_TASK LOGOS-FROSTLINK-ANDROID-DEBUG-001 remain superseded/completed immutable history; do not reuse their task or artifact.
-- Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — COMPLETED — AndroidX catalog refresh and exact-SHA validation accepted.
 - Exact base source SHA/tree: 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c / 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c.
 - Objective: refresh AndroidX Core KTX 1.20.0 and Activity Compose 1.13.1; preserve AGP 9.4.1, KGP 2.5.0, Compose BOM 2026.12.00, Gradle 9.8.1, JDK 17 and SDK targets. Do not add Lifecycle or Coroutines.
 - Exact implementation paths: gradle/libs.versions.toml; tests/repository/test_android_workflows.py; docs/validation/APP_VALIDATION_PLAN.md; .github/workflows/android-debug-apk.yml (one task marker string only under Parent recovery amendment).
@@ -88,13 +88,13 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004
 
-- Status: READY_FOR_BUILD_COMMAND
-- Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Status: COMPLETED — DEBUG_APK_ARTIFACT_VERIFIED
+- Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — COMPLETED.
 - Exact source SHA: e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1
 - Exact source tree SHA: e9af4d8d591431089be88d7b9704164ccdfc5c39acba445aa929d831921a66a4
 - Source Validation run/job/result: 50756864362 / 156626466304 / SUCCESS
 - Documentation Validation run/job/result: 50756864325 / 156626466514 / SUCCESS
-- Debug Build run/job/result: PENDING
+- Debug Build run/job/result: 50757412350 / 156628263136 / SUCCESS
 - Build authorization: DEPENDENT_CODE_FULL_BUILD — one non-publishing Debug APK only.
 - WRITE_SCOPE: NONE.
 - MAX_REPAIR_CYCLES: 0.
@@ -107,4 +107,11 @@ Only content between the markers below authorizes current work. Superseded recor
 - Previous guarded Debug event 50756440916 / job 156625094602: immutable FAILED at Documentation job-ID lookup, exit 141; no READY gate/build/artifact reached. Do not retry or reopen this event.
 - Fresh source commit with the DOC_JOB jq repair requires fresh same-SHA Docs and Source validation before task004 can return to READY.
 - Compose instrumentation: SUCCESS (not skipped); API 36 emulator boot and cleanup: SUCCESS; instrumentation report upload: SUCCESS.
+- Debug APK applicationId: com.horizon.logoss10ultra.debug.
+- Debug APK size: 20013134 bytes.
+- Debug APK SHA-256: 7f19891c397a2c69ba7d85ba1642a3ce58ef40a7fc0e97d1fc00e4a380397a86.
+- Artifact ID/name: 17419176206 / logos-frostlink-x-debug-apk-e33d43e200dd82b7ac97cc52fa6819c50403ff2384c6b5ca581caf32cb85ebb1.
+- Artifact archive size/SHA-256: 19448711 bytes / f3464e98aed135e8d0c7354799e0503ab13c5549927171f5a37dae9e467ae16b.
+- Artifact visibility gate: SUCCESS — exact artifact ID, name, workflow run ID, non-expired status matched.
+- Artifact round trip: exactly one APK downloaded by artifact ID; size/SHA matched; byte-for-byte cmp SUCCESS.
 <!-- ACTIVE_CHECKPOINT_END -->
