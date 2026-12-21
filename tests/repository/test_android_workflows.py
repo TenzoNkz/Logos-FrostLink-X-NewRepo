@@ -104,7 +104,8 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn('--path "$avd_path"', workflow)
         self.assertIn('test -s "$avd_home/frostlink-api36.ini"', workflow)
         self.assertIn('test -s "$avd_path/config.ini"', workflow)
-        self.assertIn('emulator -list-avds', workflow)
+        self.assertIn('emulator" -list-avds', workflow)
+        self.assertIn('export ANDROID_SDK_HOME="$HOME/.android"', workflow)
 
     def test_every_adb_boot_diagnostic_and_cleanup_call_is_bounded(self):
         workflow = self._read(".github/workflows/android-validation.yml")

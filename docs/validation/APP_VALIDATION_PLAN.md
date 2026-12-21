@@ -12,7 +12,7 @@
 
 On the exact main source SHA, run JDK 17, Gradle wrapper, lint, deterministic unit tests, debug compilation and emulator instrumentation. Record source commit/tree, workflow run/job and exact results. Do not promote Build App from a failed/different SHA.
 
-The emulator job sets an explicit ANDROID_AVD_HOME and AVD data path, verifies both the metadata INI and config.ini before launch, bounds adb wait-for-device and each boot-property request independently, bounds failure diagnostics, and always terminates the emulator and ADB.
+The emulator job sets explicit ANDROID_AVD_HOME and ANDROID_SDK_HOME values, supplies an AVD data path, verifies the metadata INI and config.ini plus emulator -list-avds before launch, bounds adb wait-for-device and each boot-property request independently, bounds failure diagnostics, and always terminates the emulator and ADB.
 
 ## Build App
 
