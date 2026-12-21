@@ -3,18 +3,20 @@
 | Field | Current state |
 |---|---|
 | Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
-| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-003 — READY_FOR_BUILD_COMMAND on source 30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea; Docs 50748422366/156599490516 SUCCESS; Source 50748422310/156599489884 SUCCESS. Task 002 FAILED gate timeout / no APK. |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-003 — FAILED download-artifact step; uploaded APK artifact 17415967931 is independently downloadable/hash-verified, but workflow round-trip/byte cmp incomplete. Task 002 FAILED no APK. Fresh workflow scope/task amendment required. |
 | Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
 | Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
 | Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
 | Product / safety boundary | Offline SIM-only; exactly Control and Lighting; history import WAITING_OWNER_DECISION; no Release or physical operation |
 
-## Debug task recovery — LOGOS-FROSTLINK-ANDROID-DEBUG-002 FAILED; LOGOS-FROSTLINK-ANDROID-DEBUG-003 active
+## Debug task recovery — LOGOS-FROSTLINK-ANDROID-DEBUG-002 and DEBUG-003 FAILED; fresh scope amendment required
 
-- Task 002 consumed preflight 50720640048 / 156511818953 FAILED at its READY gate with no APK/artifact; immutable and not retried.
-- Task 003 is READY_FOR_BUILD_COMMAND on exact source SHA 30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea and tree 60945dfdd494d3e9a697cbfc5de76424c7f7c22abb8d59c7923f8345ece904bb.
-- Documentation Validation 50748422366 / 156599490516 and Android Source Validation 50748422310 / 156599489884 are SUCCESS on the same exact source SHA. Emulator and Compose instrumentation both SUCCESS; instrumentation was not skipped.
-- Exactly one guarded non-publishing Debug build is authorized for task 003; no manual dispatch. History import remains WAITING_OWNER_DECISION.
+- Task 002 consumed preflight 50720640048 / 156511818953 FAILED at READY gate; no APK/artifact.
+- Task 003 Debug run 50748936399 / 156601130326: source/docs provenance, READY gate, duplicate-artifact guard, exact source checkout, JDK/SDK, assembleDebug, APK identity/count and upload all SUCCESS. The download-artifact action then failed “Artifact not found for name”; final workflow SHA/count/byte comparison step SKIPPED.
+- Uploaded artifact 17415967931: ZIP 19448710 bytes; GitHub SHA-256 56eeccb4f0aab7fec756fe135fa615e93ecaa05e275aa2893176799b0c184cad. Independent artifact API download exactly matched archive size/digest; archive contains exactly one app-debug.apk, 20013134 bytes, SHA-256 3594a95f2b2995f66809e2617c40a49a969c37c2ee5a5f6dabeb44077ce945f1. Application ID was verified by workflow as com.horizon.logoss10ultra.debug.
+- Artifact is partial verified build evidence, not a full task success; task 003 remains immutable FAILED because same-run round-trip/byte comparison was not completed. No retry or reopen.
+- A new Debug task 004 and exact workflow recovery amendment are required to make artifact download visibility/retrieval deterministic. §13.5 currently authorizes only marker task 003 and does not authorize an additional workflow change or task ID. History import remains WAITING_OWNER_DECISION.
+
 
 # Current Work Status — Logos FrostLink X
 

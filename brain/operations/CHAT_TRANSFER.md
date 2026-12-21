@@ -67,18 +67,22 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: FAILED — DOWNLOAD-ARTIFACT ACTION NOT FOUND / WORKFLOW ROUND-TRIP INCOMPLETE.
 - Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
-- Exact source SHA: 30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea
-- Exact source tree SHA: 60945dfdd494d3e9a697cbfc5de76424c7f7c22abb8d59c7923f8345ece904bb
-- Source Validation run/job/result: 50748422310 / 156599489884 / SUCCESS
-- Documentation Validation run/job/result: 50748422366 / 156599490516 / SUCCESS
-- Source acceptance: exact SHA and SHA-256 Git object format verified; JDK/SDK setup, official Gradle distribution checksum, lint, unit tests, Debug compilation, KVM access and API 36 emulator boot all SUCCESS; Compose instrumentation SUCCESS (not skipped).
-- WRITE_OBJECTIVE: NONE.
-- WRITE_SCOPE: NONE.
-- Repair mode: RUN_ONLY; repair cycles 0; retry NO.
-- Authorized build: one non-publishing assembleDebug only; verify com.horizon.logoss10ultra.debug, exactly one APK, non-zero size, SHA-256, artifact upload/download and byte-identical cmp.
-- History import remains WAITING_OWNER_DECISION and is not required for this independent Debug build.
-- Task 002 LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK; its event is not retried. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains completed immutable history.
-- Debug workflow must derive Source Validation event provenance itself; no manual dispatch or manually supplied run IDs.
+- Exact source SHA: 30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea.
+- Exact source tree SHA: 60945dfdd494d3e9a697cbfc5de76424c7f7c22abb8d59c7923f8345ece904bb.
+- Source Validation run/job/result: 50748422310 / 156599489884 / SUCCESS.
+- Documentation Validation run/job/result: 50748422366 / 156599490516 / SUCCESS.
+- Debug run/job/result: 50748936399 / 156601130326 / FAILURE.
+- Build non-publishing assembleDebug: SUCCESS.
+- APK identity/count: SUCCESS — exactly one APK; application ID com.horizon.logoss10ultra.debug.
+- Uploaded artifact ID/name: 17415967931 / logos-frostlink-x-debug-apk-30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea.
+- Artifact ZIP size/SHA-256: 19448710 bytes / 56eeccb4f0aab7fec756fe135fa615e93ecaa05e275aa2893176799b0c184cad.
+- Download action result: FAILURE — actions/download-artifact reported “Artifact not found for name” immediately after the successful upload; the workflow's final count/size/SHA/byte-comparison step was SKIPPED.
+- Independent API retrieval: SUCCESS — downloaded artifact ID 17415967931; exact ZIP size and SHA-256 match GitHub artifact metadata. ZIP contains exactly one app-debug.apk of 20013134 bytes; APK SHA-256 3594a95f2b2995f66809e2617c40a49a969c37c2ee5a5f6dabeb44077ce945f1.
+- This independent archive inspection confirms the uploaded APK payload but does not substitute for the missing same-run download-action and byte-comparison gate.
+- Artifact remains available as partial verified build evidence; do not label task 003 COMPLETED or reuse its consumed workflow event.
+- Disposition: immutable FAILED — DOWNLOAD-ARTIFACT ACTION NOT FOUND / WORKFLOW ROUND-TRIP INCOMPLETE. A fresh Debug task and exact workflow recovery-scope amendment are required to complete acceptance.
+- History import remains WAITING_OWNER_DECISION; no legacy history import, snapshot, squash, rewrite or vendored copy was performed.
+- Task 002 LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains completed immutable history.
 <!-- ACTIVE_CHECKPOINT_END -->
