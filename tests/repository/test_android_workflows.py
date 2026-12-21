@@ -180,11 +180,21 @@ class AndroidWorkflowContractTests(unittest.TestCase):
 
     def test_debug_ready_gate_targets_the_new_dependency_refresh_task(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
+        checkpoint = self._read("brain/operations/CHAT_TRANSFER.md")
         self.assertIn(
             'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002"',
             workflow,
         )
         self.assertNotIn("LOGOS-FROSTLINK-ANDROID-DEBUG-001", workflow)
+        self.assertIn(
+            "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002",
+            checkpoint,
+        )
+        self.assertIn(
+            "Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.",
+            checkpoint,
+        )
+        self.assertIn("WRITE_SCOPE: NONE", checkpoint)
 
 
 if __name__ == "__main__":
