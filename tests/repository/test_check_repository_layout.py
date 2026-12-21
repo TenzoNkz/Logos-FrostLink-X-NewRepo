@@ -24,7 +24,8 @@ class LayoutTests(unittest.TestCase):
             "app/src/androidTest/kotlin/com/horizon/logoss10ultra/SimulatorUiTest.kt",
             ".github/workflows/documentation-validation.yml", ".github/workflows/android-validation.yml",
             ".github/workflows/android-debug-apk.yml", ".github/workflows/import-legacy-history.yml",
-            "brain/operations/CHAT_TRANSFER.md", "docs/product/APP_SPECIFICATION.md",
+            "brain/operations/CHAT_TRANSFER.md", "brain/operations/AI_AGENT_MASTER_PROMPT.md",
+            "brain/operations/AI_AGENT_SESSION_STATE.md", "docs/product/APP_SPECIFICATION.md",
         )
         for path in paths:
             f = root / path
