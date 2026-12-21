@@ -67,8 +67,8 @@ jobs:
           DOC_RUN=""
           for attempt in $(seq 1 20); do
             DOC_RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/documentation-validation.yml/runs?branch=main&event=push&per_page=100" \
-              --arg sha "$SOURCE_SHA" \
-              --jq '.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main" and .event == "push" and .status == "completed" and .conclusion == "success") | .id' | head -n1)
+              --jq '.workflow_runs[] | select(.status == "completed" and .conclusion == "success") | [.head_sha, .head_branch, .event, .id] | @tsv' \
+              | awk -F '\t' -v source_sha="$SOURCE_SHA" '$1 == source_sha && $2 == "main" && $3 == "push" { print $4; exit }')
             [ -n "$DOC_RUN" ] && break
             sleep 30
           done
@@ -141,8 +141,8 @@ jobs:
           set -euo pipefail
           ARTIFACT_NAME="logos-frostlink-x-debug-apk-$SOURCE_SHA"
           EXISTING=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
-            --arg name "$ARTIFACT_NAME" \
-            --jq '.artifacts[] | select(.name == $name and .expired == false) | .id' | head -n1)
+            --jq '.artifacts[] | select(.expired == false) | [.name, .id] | @tsv' \
+            | awk -F '\t' -v artifact_name="$ARTIFACT_NAME" '$1 == artifact_name { print $2; exit }')
           if [ -n "$EXISTING" ]; then
             echo "A Debug APK artifact already exists for this exact validated source (artifact $EXISTING); refusing a duplicate build."
             exit 1

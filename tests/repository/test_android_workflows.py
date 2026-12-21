@@ -42,14 +42,15 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn("DOC_JOB", workflow)
         self.assertIn("Documentation Validation run/job/result", workflow)
 
-    def test_debug_workflow_uses_jq_args_for_sha_and_artifact_name_filters(self):
+    def test_debug_workflow_filters_sha_and_artifact_names_without_unsupported_gh_api_flags(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
-        self.assertIn('--arg sha "$SOURCE_SHA"', workflow)
-        self.assertIn('--jq \'.workflow_runs[] | select(.head_sha == $sha', workflow)
-        self.assertIn('--arg name "$ARTIFACT_NAME"', workflow)
-        self.assertIn('--jq \'.artifacts[] | select(.name == $name', workflow)
-        self.assertNotIn('\\\\\\\"$SOURCE_SHA', workflow)
-        self.assertNotIn('\\\\\\\"$ARTIFACT_NAME', workflow)
+        self.assertIn(" | @tsv", workflow)
+        self.assertIn("awk -F '\\\\t' -v source_sha=\"$SOURCE_SHA\"", workflow)
+        self.assertIn("awk -F '\\\\t' -v artifact_name=\"$ARTIFACT_NAME\"", workflow)
+        self.assertIn('$1 == source_sha && $2 == "main" && $3 == "push"', workflow)
+        self.assertIn('$1 == artifact_name { print $2; exit }', workflow)
+        self.assertNotIn("--arg sha", workflow)
+        self.assertNotIn("--arg name", workflow)
 
     def test_debug_waits_for_one_exact_ready_task_with_source_and_docs_provenance(self):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
