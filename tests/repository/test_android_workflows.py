@@ -87,6 +87,16 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("Import Status: VERIFIED", debug)
         self.assertNotIn("import-legacy-history.yml", workflow)
 
+
+    def test_emulator_readiness_and_boot_have_finite_deadlines_and_cleanup(self):
+        workflow = self._read(".github/workflows/android-validation.yml")
+        self.assertIn("timeout --signal=TERM --kill-after=10s 300s adb wait-for-device", workflow)
+        self.assertIn("boot_deadline=$((SECONDS + 600))", workflow)
+        self.assertIn("Capture emulator and device diagnostics on failure", workflow)
+        self.assertIn("Stop emulator and ADB", workflow)
+        self.assertIn("if: always()", workflow)
+        self.assertIn("adb kill-server", workflow)
+
     def test_local_simulator_remains_offline_and_debug_identity_is_separate(self):
         readme = self._read("README.md")
         manifest = self._read("app/src/main/AndroidManifest.xml")

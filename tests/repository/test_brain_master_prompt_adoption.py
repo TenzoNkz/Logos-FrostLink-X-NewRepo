@@ -43,7 +43,13 @@ class AdoptionTests(unittest.TestCase):
             for revision in revisions:
                 self.assertRegex(revision, r"^[0-9a-f]{40}$")
         self.assertIn("READY_FOR_BUILD_COMMAND", debug)
-        self.assertIn("Import Status: VERIFIED", debug)
+        self.assertIn("Exact source SHA", debug)
+        self.assertIn("Exact source tree SHA", debug)
+        self.assertIn("Documentation Validation run/job/result", debug)
+        self.assertIn("Source Validation run/job/result", debug)
+        self.assertNotIn("Import Status: VERIFIED", debug)
+        self.assertIn("WAITING_OWNER_DECISION", (ROOT / "archive/import-request.md").read_text())
+        self.assertNotIn("import-legacy-history.yml", source)
         self.assertIn("cmp ", debug)
         self.assertIn("mismatched algorithms", history)
 

@@ -86,18 +86,41 @@ jobs:
           ./gradlew --version
       - name: Run Android lint, unit tests and Debug compilation
         run: ./gradlew --no-daemon --stacktrace lint testDebugUnitTest assembleDebug
-      - name: Create API 36 emulator
+      - name: Create API 36 emulator with bounded readiness and boot deadlines
         shell: bash
         run: |
           set -euo pipefail
           echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name frostlink-api36 --package "system-images;android-36;google_apis;x86_64" --device pixel_2
           "$ANDROID_HOME/emulator/emulator" -avd frostlink-api36 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/frostlink-emulator.log 2>&1 &
-          adb wait-for-device
-          for attempt in $(seq 1 90); do
-            booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            [ "$booted" = "1" ] && break
+          echo "$!" > /tmp/frostlink-emulator.pid
+          adb start-server
+          timeout --signal=TERM --kill-after=10s 300s adb wait-for-device
+          boot_deadline=$((SECONDS + 600))
+          while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; do
+            if [ "$SECONDS" -ge "$boot_deadline" ]; then
+              echo "Android emulator did not complete boot before the 600-second deadline."
+              exit 1
+            fi
             sleep 2
           done
           test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+      - name: Capture emulator and device diagnostics on failure
+        if: failure()
+        shell: bash
+        run: |
+          adb devices -l || true
+          timeout 20s adb -s emulator-5554 logcat -d -t 3000 || true
+          cat /tmp/frostlink-emulator.log || true
+      - name: Stop emulator and ADB
+        if: always()
+        shell: bash
+        run: |
+          if [ -f /tmp/frostlink-emulator.pid ]; then
+            emulator_pid="$(cat /tmp/frostlink-emulator.pid)"
+            timeout 20s adb -s emulator-5554 emu kill || true
+            kill "$emulator_pid" 2>/dev/null || true
+            wait "$emulator_pid" 2>/dev/null || true
+          fi
+          adb kill-server || true
       - name: Run Compose instrumentation tests
         run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
