@@ -67,16 +67,18 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003
 
-- Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
+- Status: READY_FOR_BUILD_COMMAND.
 - Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
-- Exact source SHA: PENDING_FRESH_SOURCE_VALIDATION.
-- Exact source tree SHA: PENDING_FRESH_SOURCE_VALIDATION.
-- Documentation Validation run/job/result: PENDING.
-- Android Source Validation run/job/result: PENDING.
+- Exact source SHA: 30d3c613eb47e6724ed9ecc1c627801ebf26f2aa3b2ec68bd9e429349b0c24ea.
+- Exact source tree SHA: 60945dfdd494d3e9a697cbfc5de76424c7f7c22abb8d59c7923f8345ece904bb.
+- Source Validation run/job/result: 50748422310 / 156599489884 / SUCCESS.
+- Documentation Validation run/job/result: 50748422366 / 156599490516 / SUCCESS.
+- Source acceptance: exact SHA and SHA-256 Git object format verified; JDK/SDK setup, official Gradle distribution checksum, lint, unit tests, Debug compilation, KVM access and API 36 emulator boot all SUCCESS; Compose instrumentation SUCCESS (not skipped).
 - WRITE_OBJECTIVE: NONE.
 - WRITE_SCOPE: NONE.
 - Repair mode: RUN_ONLY; repair cycles 0; retry NO.
-- Build operation: one non-publishing assembleDebug after the exact-SHA READY gate; verify com.horizon.logoss10ultra.debug, one APK, size, SHA-256, artifact upload/download and byte-identical cmp.
-- History import: WAITING_OWNER_DECISION; this independent Debug build does not require import, snapshot, squash, rewrite or legacy source mutation.
-- Task LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK; do not reuse its consumed event. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains COMPLETED immutable history.
+- Authorized build: one non-publishing assembleDebug only; verify com.horizon.logoss10ultra.debug, exactly one APK, non-zero size, SHA-256, artifact upload/download and byte-identical cmp.
+- History import remains WAITING_OWNER_DECISION and is not required for this independent Debug build.
+- Task 002 LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK; its event is not retried. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains completed immutable history.
+- Debug workflow must derive Source Validation event provenance itself; no manual dispatch or manually supplied run IDs.
 <!-- ACTIVE_CHECKPOINT_END -->
