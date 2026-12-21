@@ -16,7 +16,7 @@ The emulator job sets explicit ANDROID_AVD_HOME and ANDROID_SDK_HOME values, sup
 
 ## Build App
 
-Build task becomes READY only after source validation SUCCESS on its recorded source SHA/tree and successful history import. Build the Debug variant only. Verify applicationId suffix .debug, exactly one non-empty APK, byte size and SHA-256; upload it, download it and compare byte-for-byte. Record artifact ID/name/run/job/source SHA/tree/size/SHA-256. No Release/AAB/signing/store/device install.
+Build task becomes READY only after Android Source Validation and Documentation Validation both have terminal SUCCESS on the same exact source SHA/tree and the active checkpoint records their matching run/job provenance. History import remains WAITING_OWNER_DECISION and does not block this independent local-only Debug build. Build the Debug variant only. Verify applicationId suffix .debug, exactly one non-empty APK, byte size and SHA-256; upload it, download it and compare byte-for-byte. Record artifact ID/name/run/job/source SHA/tree/size/SHA-256. No Release/AAB/signing/store/device install.
 
 ## History import
 
@@ -29,3 +29,12 @@ The legacy repository uses SHA-1 Git objects (40-character IDs) and the successo
 The emulator step first validates `/dev/kvm`, assigns the ephemeral runner user ownership of that device node, verifies read/write access, and requests hardware acceleration explicitly. An unavailable KVM device is a hard failure; emulator instrumentation is never skipped or treated as success.
 
 Compose instrumentation diagnostics run after the test task so an emulator/UI assertion failure is captured. Failure output includes bounded device logcat and parsed JUnit XML summaries/stack traces; the XML and HTML report directories are uploaded as a short-retention CI artifact before emulator cleanup.
+
+## AndroidX dependency baseline — 2026-12-21
+
+- Core KTX is pinned to stable 1.20.0 (released 16 December 2026); Activity Compose is pinned to stable 1.13.1 (released 18 December 2026).
+- The existing toolchain remains AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Compose BOM 2026.12.00, Gradle Wrapper 9.8.1, JDK 17, compile SDK 37.2 / Build Tools 36.0.0, target SDK 36 and min SDK 26.
+- Kotlin Gradle Plugin 2.5.0 fully supports Gradle 8.14–9.8.1 and AGP 8.8.2–9.4.1. Retain this tested upper bound; do not raise AGP or Gradle independently of the Kotlin plugin compatibility matrix.
+- Lifecycle and kotlinx.coroutines remain absent because the app does not declare or use them; do not introduce unused libraries.
+- Official release and compatibility references: https://developer.android.com/jetpack/androidx/releases/core ; https://developer.android.com/jetpack/androidx/releases/activity ; https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin ; https://developer.android.com/build/releases/gradle-plugin .
+- This dependency-only update preserves the app's offline/local SIM-only boundary, Control and Lighting destinations, no-network permissions, and explicit SIM telemetry semantics.
