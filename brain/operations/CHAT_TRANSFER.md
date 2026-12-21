@@ -85,4 +85,21 @@ Only content between the markers below authorizes current work. Superseded recor
 - Disposition: immutable FAILED — DOWNLOAD-ARTIFACT ACTION NOT FOUND / WORKFLOW ROUND-TRIP INCOMPLETE. A fresh Debug task and exact workflow recovery-scope amendment are required to complete acceptance.
 - History import remains WAITING_OWNER_DECISION; no legacy history import, snapshot, squash, rewrite or vendored copy was performed.
 - Task 002 LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains completed immutable history.
+
+### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004
+
+- Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
+- Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Exact source SHA: PENDING.
+- Exact source tree SHA: PENDING.
+- Source Validation run/job/result: PENDING.
+- Documentation Validation run/job/result: PENDING.
+- Debug Build run/job/result: PENDING.
+- Build authorization: DEPENDENT_CODE_FULL_BUILD — one non-publishing Debug APK only.
+- WRITE_SCOPE: NONE.
+- MAX_REPAIR_CYCLES: 0.
+- Consumed tasks 002 and 003 remain immutable FAILED; do not retry or reopen their workflow runs or artifact.
+- Task 001 remains immutable completed artifact history and is not evidence for this dependency refresh.
+- History import remains WAITING_OWNER_DECISION; no import or history rewrite is performed. Product remains offline SIM-only, exactly Control and Lighting, no network/BLE/device/hardware.
+
 <!-- ACTIVE_CHECKPOINT_END -->

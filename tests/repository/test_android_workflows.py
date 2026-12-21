@@ -182,12 +182,12 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
         checkpoint = self._read("brain/operations/CHAT_TRANSFER.md")
         self.assertIn(
-            'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003"',
+            'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004"',
             workflow,
         )
         self.assertNotIn("LOGOS-FROSTLINK-ANDROID-DEBUG-001", workflow)
         self.assertIn(
-            "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003",
+            "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-004",
             checkpoint,
         )
         self.assertIn(
@@ -195,6 +195,22 @@ class AndroidWorkflowContractTests(unittest.TestCase):
             checkpoint,
         )
         self.assertIn("WRITE_SCOPE: NONE", checkpoint)
+
+    def test_debug_artifact_readiness_is_bounded_and_downloads_by_exact_id(self):
+        workflow = self._read(".github/workflows/android-debug-apk.yml")
+        upload = workflow.index("- name: Upload one Debug APK")
+        readiness = workflow.index("- name: Wait for uploaded artifact visibility")
+        download = workflow.index("- name: Download and verify artifact round trip")
+        self.assertLess(upload, readiness)
+        self.assertLess(readiness, download)
+        self.assertIn("seq 1 20", workflow)
+        self.assertIn("sleep 5", workflow)
+        self.assertIn("EXPECTED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}", workflow)
+        self.assertIn("EXPECTED_RUN_ID: ${{ github.run_id }}", workflow)
+        self.assertIn(".workflow_run.id", workflow)
+        self.assertIn("artifact-ids: ${{ steps.upload.outputs.artifact-id }}", workflow)
+        self.assertIn("expired", workflow)
+        self.assertIn("artifact_id", workflow)
 
 
 if __name__ == "__main__":

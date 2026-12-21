@@ -1,21 +1,28 @@
+## Current Debug recovery projection — LOGOS-FROSTLINK-ANDROID-DEBUG-004 — IN_PROGRESS
+
+- Task 004 is the only active Debug successor, linked to LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001. It begins BLOCKED pending same-SHA Documentation and Android Source Validation.
+- Task 003 remains immutable FAILED because same-run download/byte comparison did not complete; partial artifact 17415967931 remains historical evidence only. Task 002 remains immutable FAILED — READY-gate timeout / no APK. Task 001 remains completed immutable evidence only.
+- Exact workflow repair: wait no more than 20 × 5 seconds for the current run's non-expired artifact ID/name/run tuple, then download by the immutable artifact ID and retain the one-APK size/hash/byte-identical verification.
+- Dependency pins and toolchain remain unchanged. Product remains offline SIM-only with no BLE/network/device/physical interfaces. History import remains WAITING_OWNER_DECISION.
+
 ## Parent dependency refresh — BRAIN-JE-LOGOS-ANDROIDX-REFRESH-001 — IN_PROGRESS
 
 | Field | Current state |
 |---|---|
 | Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
-| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-003 — FAILED download-artifact step; uploaded APK artifact 17415967931 is independently downloadable/hash-verified, but workflow round-trip/byte cmp incomplete. Task 002 FAILED no APK. Fresh workflow scope/task amendment required. |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-004 — BLOCKED awaiting exact-SHA Documentation and Android Source Validation. Task 003 is immutable FAILED after its upload succeeded but same-run round-trip failed; task 002 is immutable FAILED at the READY gate. Task 001 remains completed immutable history. |
 | Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
 | Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
 | Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
 | Product / safety boundary | Offline SIM-only; exactly Control and Lighting; history import WAITING_OWNER_DECISION; no Release or physical operation |
 
-## Debug task recovery — LOGOS-FROSTLINK-ANDROID-DEBUG-002 and DEBUG-003 FAILED; fresh scope amendment required
+## Debug task recovery — tasks 002/003 immutable FAILED; task 004 active
 
 - Task 002 consumed preflight 50720640048 / 156511818953 FAILED at READY gate; no APK/artifact.
 - Task 003 Debug run 50748936399 / 156601130326: source/docs provenance, READY gate, duplicate-artifact guard, exact source checkout, JDK/SDK, assembleDebug, APK identity/count and upload all SUCCESS. The download-artifact action then failed “Artifact not found for name”; final workflow SHA/count/byte comparison step SKIPPED.
 - Uploaded artifact 17415967931: ZIP 19448710 bytes; GitHub SHA-256 56eeccb4f0aab7fec756fe135fa615e93ecaa05e275aa2893176799b0c184cad. Independent artifact API download exactly matched archive size/digest; archive contains exactly one app-debug.apk, 20013134 bytes, SHA-256 3594a95f2b2995f66809e2617c40a49a969c37c2ee5a5f6dabeb44077ce945f1. Application ID was verified by workflow as com.horizon.logoss10ultra.debug.
 - Artifact is partial verified build evidence, not a full task success; task 003 remains immutable FAILED because same-run round-trip/byte comparison was not completed. No retry or reopen.
-- A new Debug task 004 and exact workflow recovery amendment are required to make artifact download visibility/retrieval deterministic. §13.5 currently authorizes only marker task 003 and does not authorize an additional workflow change or task ID. History import remains WAITING_OWNER_DECISION.
+- Parent DEC-BRAIN-028 exact recovery amendment committed/read back in Brain-Memory at 723cf2bdd313ad8942d53677a27b23ad4bda6eb4; it authorizes a bounded artifact-visibility gate, exact artifact-ID download, matching regression tests, task 004 checkpoint and current status. Task 003 remains immutable FAILED; task 004 is pending fresh exact-SHA validations. History import remains WAITING_OWNER_DECISION.
 
 
 # Current Work Status — Logos FrostLink X
