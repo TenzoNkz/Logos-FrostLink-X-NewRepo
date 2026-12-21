@@ -4,7 +4,7 @@
 - Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat was created.
 - Existing Debug-004 and related source/dependency tasks remain COMPLETED; consumed failures remain immutable. History import remains WAITING_OWNER_DECISION.
 - Product remains offline/local SIM-only, exactly Control and Lighting; no BLE/network/USB/serial/GPIO/device/actuator/Firmware or physical operation was part of this adoption.
-- Three ChatGPT Child conversations and their maximum-10 counters remain unchanged.
+- Three ChatGPT Child conversations remain, with the role-specific counters of DEC-BRAIN-032: `Diskusi!` 10 owner messages; `Eksekusi Code Full!` and `Eksekusi Build App!` 5.
 
 ## Current Debug recovery projection — LOGOS-FROSTLINK-ANDROID-DEBUG-004 — COMPLETED
 
@@ -83,3 +83,9 @@
 - Exact artifact visibility gate SUCCESS; artifact downloaded by ID; exactly one APK; size/hash matched; byte-for-byte cmp SUCCESS.
 - Earlier Debug tasks 002/003 and the first task004 event remain immutable failures; task001 remains completed immutable history. No failed event reused. Legacy history import WAITING_OWNER_DECISION. Product remains offline SIM-only; no network/BLE/device/hardware, release, firmware or physical operation.
 
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budget projection — 2026-12-21
+
+- `Diskusi!` keeps 10 owner messages (1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED). `Eksekusi Code Full!` and `Eksekusi Build App!` are capped at 5 (1–3 NORMAL, 4 WARNING / complete handoff, 5 LIMIT REACHED).
+- Counters are independent per conversation and never reset, truncated or borrowed on adoption; the local Agent counter stays monotonic and uncapped.
+- Unchanged: Debug-004 acceptance evidence, tasks 002/003 immutable FAILED, history import `WAITING_OWNER_DECISION`, offline/local SIM-only boundaries and all security/safety gates.

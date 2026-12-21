@@ -85,3 +85,36 @@ class AdoptionTests(unittest.TestCase):
         self.assertIn("PROMPT_COUNTER | 0", state)
         self.assertIn("ACTIVE_MODE | NONE", state)
         self.assertEqual(3, starters.count("~~~text"))
+
+    def test_dec_brain_032_role_specific_prompt_budgets(self):
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        policy = (ROOT / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
+        rules = (ROOT / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
+        operating = (ROOT / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
+        starters = (ROOT / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        status = (ROOT / "brain/operations/00_WORK_STATUS.md").read_text(encoding="utf-8")
+        checkpoint = (ROOT / "brain/operations/CHAT_TRANSFER.md").read_text(encoding="utf-8")
+        agent_prompt = (ROOT / "brain/operations/AI_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
+
+        for path, text in (
+            ("AGENTS.md", agents),
+            ("brain/policy/MASTER_POLICY.md", policy),
+            ("brain/policy/CHAT_RULES.md", rules),
+            ("brain/policy/OPERATING_MODEL.md", operating),
+            ("brain/operations/CHAT_TRANSFER_PROMPTS.md", starters),
+            ("brain/operations/00_WORK_STATUS.md", status),
+            ("brain/operations/CHAT_TRANSFER.md", checkpoint),
+            ("brain/operations/AI_AGENT_MASTER_PROMPT.md", agent_prompt),
+        ):
+            with self.subTest(path=path):
+                self.assertIn("DEC-BRAIN-032", text)
+
+        self.assertIn("`Diskusi!` 10", policy)
+        self.assertIn("`Eksekusi Code Full!` 5", policy)
+        self.assertIn("`Eksekusi Build App!` 5", policy)
+        self.assertEqual(1, starters.count("COUNTER: 1/10."))
+        self.assertEqual(2, starters.count("COUNTER: 1/5."))
+        self.assertEqual(3, starters.count("~~~text"))
+
+        self.assertIn("offline/local SIM-only", policy)
+        self.assertIn("no fixed 10-message cap", agent_prompt)

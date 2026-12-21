@@ -116,4 +116,14 @@ DEC-BRAIN-031 local Agent preface: use `brain/operations/AI_AGENT_MASTER_PROMPT.
 - Artifact archive size/SHA-256: 19448711 bytes / f3464e98aed135e8d0c7354799e0503ab13c5549927171f5a37dae9e467ae16b.
 - Artifact visibility gate: SUCCESS — exact artifact ID, name, workflow run ID, non-expired status matched.
 - Artifact round trip: exactly one APK downloaded by artifact ID; size/SHA matched; byte-for-byte cmp SUCCESS.
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budget
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+`Diskusi!` starter remains `COUNTER: 1/10`; `Eksekusi Code Full!` and `Eksekusi Build App!` starters are `COUNTER: 1/5`. Counters are independent per conversation and never reset, truncated or borrowed on adoption. The local FrostLink X Agent counter stays monotonic and uncapped. Offline/local SIM-only product boundaries, completed Debug evidence, tasks 002/003 immutable FAILED, and history import `WAITING_OWNER_DECISION` are unchanged.
+
 <!-- ACTIVE_CHECKPOINT_END -->

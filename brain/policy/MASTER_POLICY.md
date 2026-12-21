@@ -4,7 +4,7 @@ Parent authority: `TenzoNkz/Brain-Memory`, decisions DEC-BRAIN-026 / DEC-BRAIN-0
 
 ## Role separation
 
-Three separate Child conversations are mandatory: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has its own canonical starter and 10-owner-message counter. Do not import the Parent's two-chat topology into a Child repo. Diskusi prepares; Code Full implements; Build App validates/builds from a linked READY task.
+Three separate Child conversations are mandatory: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has its own canonical starter and role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Do not import the Parent's two-chat topology into a Child repo. Diskusi prepares; Code Full implements; Build App validates/builds from a linked READY task.
 
 ## Product truth
 
@@ -34,3 +34,13 @@ Logos-FrostLink-X-NewRepo owns one independent Agent conversation, local `AI_AGE
 Preserve FrostLink X as an offline/local SIM-only Kotlin/Compose simulator with exactly Control and Lighting destinations. No BLE, Wi-Fi/network, backend/cloud/accounts, physical telemetry, USB/serial/GPIO, sensors, actuators, Firmware, hardware/device or physical operation is implied. Preserve completed Debug evidence and history-import WAITING_OWNER_DECISION. Do not infer Release/signing authority.
 
 Initial state is CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, uncapped at 10 and subject to actual platform limits. ChatGPT's three separate Child chats/starters and independent maximum-10 counters remain unchanged. DEC-BRAIN-030's global Agent topology is superseded; its counter/cross-surface continuity semantics remain.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Adoption changes only the ChatGPT prompt budget. Preserve FrostLink X as an offline/local SIM-only Kotlin/Compose simulator with exactly Control and Lighting destinations: no BLE, Wi-Fi/network, backend/cloud/accounts, physical telemetry, USB/serial/GPIO, sensors, actuators, Firmware, hardware/device or physical operation. Preserve completed Debug evidence, immutable failed tasks 002/003 and history import `WAITING_OWNER_DECISION`. Counters are never reset, truncated or borrowed; the local Agent counter stays uncapped.
