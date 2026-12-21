@@ -2,6 +2,11 @@
 
 All three separate Child conversations use Parent standard https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Each starts at 1/10 only in a genuinely new conversation. First line inside each block is the exact bare token.
 
+
+## DEC-BRAIN-031 — separate repository Agent
+
+The three starters below remain unchanged for separate Child ChatGPT conversations. Logos-FrostLink-X-NewRepo also has one independent local Agent conversation with internal Diskusi, Code Full and Build App modes; use `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. The Agent is bound only to FrostLink X; do not create role-based Agent chats or infer network/device/physical authority.
+
 ## 1. Diskusi!
 
 ~~~text
