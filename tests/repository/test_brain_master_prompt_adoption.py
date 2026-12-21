@@ -74,3 +74,14 @@ class AdoptionTests(unittest.TestCase):
                 self.assertIn('GIT_CONFIG_COUNT: "1"', content)
                 self.assertIn("GIT_CONFIG_KEY_0: init.defaultObjectFormat", content)
                 self.assertIn("GIT_CONFIG_VALUE_0: sha256", content)
+
+    def test_repository_scoped_agent_is_offline_local_and_keeps_chatgpt_starters(self):
+        prompt = (ROOT / "brain/operations/AI_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
+        state = (ROOT / "brain/operations/AI_AGENT_SESSION_STATE.md").read_text(encoding="utf-8")
+        starters = (ROOT / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        self.assertIn("TenzoNkz/Logos-FrostLink-X-NewRepo", prompt)
+        self.assertIn("offline/local SIM-only", prompt)
+        self.assertIn("CHAT_CREATED | false", state)
+        self.assertIn("PROMPT_COUNTER | 0", state)
+        self.assertIn("ACTIVE_MODE | NONE", state)
+        self.assertEqual(3, starters.count("~~~text"))
