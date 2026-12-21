@@ -37,4 +37,29 @@ Only content between the markers below authorizes current work. Superseded recor
 
 - archive/legacy/Logos-S10-App/ remains reserved but empty pending a separately owner-approved Option A/B-compatible design.
 - The source history remains in TenzoNkz/Logos-S10-App; no cross-format Git object conversion or imported snapshot is authorized by this package.
+
+## Parent package BRAIN-JE-LOGOS-ANDROIDX-REFRESH-001 — IN_PROGRESS
+
+- Parent authority: TenzoNkz/Brain-Memory/main, package §13; prior Parent package BRAIN-JE-LOGOS-UNBLOCK-002 is COMPLETED.
+- Previous CODE_WORK_PACKAGE LOGOS-FROSTLINK-ANDROID-MIGRATION-001 and BUILD_APP_TASK LOGOS-FROSTLINK-ANDROID-DEBUG-001 remain superseded/completed immutable history; do not reuse their task or artifact.
+- Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Exact base source SHA/tree: 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c / 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c.
+- Objective: refresh AndroidX Core KTX 1.20.0 and Activity Compose 1.13.1; preserve AGP 9.4.1, KGP 2.5.0, Compose BOM 2026.12.00, Gradle 9.8.1, JDK 17 and SDK targets. Do not add Lifecycle or Coroutines.
+- Exact implementation paths: gradle/libs.versions.toml; tests/repository/test_android_workflows.py; docs/validation/APP_VALIDATION_PLAN.md; .github/workflows/android-debug-apk.yml (one task marker string only under Parent recovery amendment).
+- Exact record paths: this active checkpoint and brain/operations/00_WORK_STATUS.md. No app source, source-validation workflow, manifest, Gradle wrapper, permissions, identity or offline/SIM behavior change.
+
+### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002
+
+- Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
+- Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Exact source SHA: PENDING_SOURCE_VALIDATION.
+- Exact source tree SHA: PENDING_SOURCE_VALIDATION.
+- Source Validation run/job/result: PENDING.
+- Documentation Validation run/job/result: PENDING.
+- WRITE_OBJECTIVE: NONE.
+- WRITE_SCOPE: NONE.
+- Repair mode: RUN_ONLY; repair cycles 0; retry NO.
+- Build operation: one non-publishing assembleDebug after exact-SHA READY gate; verify com.horizon.logoss10ultra.debug, one APK, size, SHA-256, artifact download and byte-identical cmp.
+- History import: WAITING_OWNER_DECISION; this independent Debug build does not require import, snapshot, squash, rewrite or legacy source mutation.
+- Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains COMPLETED immutable history; never reuse its artifact as proof for this upgraded source.
 <!-- ACTIVE_CHECKPOINT_END -->
