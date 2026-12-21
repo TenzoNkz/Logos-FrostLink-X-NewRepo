@@ -18,12 +18,12 @@ class SimulatorUiTest {
     @Test fun controlScreenShowsSimulatedTelemetryAndInterlock() {
         compose.setContent { LogosTheme { LogosS10App() } }
         compose.onNodeWithText("LOCAL SIMULATOR · OFFLINE").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Peltier switch").performScrollTo().assertIsEnabled().performClick()
+        compose.onNodeWithContentDescription("Pump switch").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Fan switch").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithText("1.8-INCH DISPLAY PREVIEW · READ ONLY").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Temperature").assertIsDisplayed()
-        compose.onNodeWithText("Peltier").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Peltier switch").assertIsEnabled().performClick()
-        compose.onNodeWithContentDescription("Pump switch").assertIsNotEnabled()
-        compose.onNodeWithContentDescription("Fan switch").assertIsNotEnabled()
+        compose.onNodeWithText("Temperature").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Power").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun navigationExposesOnlyControlAndLightingAndLightingMirrorsState() {
