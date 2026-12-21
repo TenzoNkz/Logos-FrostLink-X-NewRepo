@@ -2,6 +2,8 @@
 
 Only content between the markers below authorizes current work. Superseded records remain history.\n\nCanonical Parent Master Prompt Standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Ordinary owner requests are compiled internally; compilation does not grant task scope.
 
+DEC-BRAIN-031 local Agent preface: use `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`; CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. One FrostLink-only Agent chat has internal local modes; no cross-repository identity or role subchats. This adoption creates no Agent chat. Existing task history and ChatGPT starters remain unchanged.
+
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — COMPLETED
 
