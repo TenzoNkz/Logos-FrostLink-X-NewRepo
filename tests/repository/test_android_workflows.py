@@ -97,6 +97,10 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn("if: always()", workflow)
         self.assertIn("adb kill-server", workflow)
 
+        self.assertIn("sudo chown \"$(id -u):$(id -g)\" /dev/kvm", workflow)
+        self.assertIn("test -r /dev/kvm && test -w /dev/kvm", workflow)
+        self.assertIn("-accel on -avd frostlink-api36", workflow)
+
     def test_avd_creation_uses_explicit_home_and_verifies_metadata(self):
         workflow = self._read(".github/workflows/android-validation.yml")
         self.assertIn('avd_home="$HOME/.android/avd"', workflow)

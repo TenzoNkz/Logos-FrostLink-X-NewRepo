@@ -25,3 +25,5 @@ Pinned gitleaks scans all reachable source Git history and imported LFS payloads
 ## History import blocker
 
 The legacy repository uses SHA-1 Git objects (40-character IDs) and the successor repository uses SHA-256 Git objects (64-character IDs). Git rejects direct cross-format fetch with a mismatched-algorithms error. Therefore the package-required same-source-commit ancestry proof and non-squashed subtree import cannot be satisfied in the current repository configuration. Do not snapshot, squash or rewrite legacy history. A separate owner-approved preservation design is required.
+
+The emulator step first validates `/dev/kvm`, assigns the ephemeral runner user ownership of that device node, verifies read/write access, and requests hardware acceleration explicitly. An unavailable KVM device is a hard failure; emulator instrumentation is never skipped or treated as success.
