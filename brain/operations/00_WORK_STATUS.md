@@ -3,11 +3,18 @@
 | Field | Current state |
 |---|---|
 | Code Work Package | LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS |
-| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-002 — BLOCKED pending same-SHA Docs + Android Source Validation |
+| Build App task | LOGOS-FROSTLINK-ANDROID-DEBUG-003 — BLOCKED pending fresh same-SHA Docs + Android Source Validation; LOGOS-FROSTLINK-ANDROID-DEBUG-002 FAILED gate timeout / no APK |
 | Source baseline | 9b9ef9e180337812e037f2e90204a557f4af6f2b4a735628cf4eab1a6df8532c |
 | Planned AndroidX | Core KTX 1.20.0; Activity Compose 1.13.1 |
 | Preserved toolchain | AGP 9.4.1; KGP 2.5.0; Compose BOM 2026.12.00; Gradle 9.8.1; JDK 17; compile SDK 37.2; target 36; min 26 |
 | Product / safety boundary | Offline SIM-only; exactly Control and Lighting; history import WAITING_OWNER_DECISION; no Release or physical operation |
+
+## Debug task recovery — LOGOS-FROSTLINK-ANDROID-DEBUG-002 FAILED; LOGOS-FROSTLINK-ANDROID-DEBUG-003 active
+
+- Consumed Debug preflight: 50720640048 / 156511818953 / FAILURE at the bounded READY-task gate; no build, APK, upload or artifact was reached.
+- Earlier exact-SHA validation evidence: Documentation 50719765394 / 156509065113 / SUCCESS and Android Source 50719765414 / 156509065174 / SUCCESS on source 6c6cd58cb22f71e464838051909a1ab0f2c2ed77fe2ab9467769f8e72a484d68, tree b259e9a9448ec690e395f165abbb1090d7145b9c70023b8934d2a8a1520ee0c8.
+- Current task LOGOS-FROSTLINK-ANDROID-DEBUG-003 remains BLOCKED until fresh Documentation and Android Source Validation succeed on the new task-marker/test/checkpoint commit.
+- Task LOGOS-FROSTLINK-ANDROID-DEBUG-002 is immutable FAILED — READY-GATE TIMEOUT / NO APK. Task 001 remains immutable completed history. History import stays WAITING_OWNER_DECISION.
 
 # Current Work Status — Logos FrostLink X
 

@@ -50,16 +50,33 @@ Only content between the markers below authorizes current work. Superseded recor
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002
 
+- Status: FAILED — READY-GATE TIMEOUT / NO APK.
+- Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
+- Exact source SHA: 6c6cd58cb22f71e464838051909a1ab0f2c2ed77fe2ab9467769f8e72a484d68.
+- Exact source tree SHA: b259e9a9448ec690e395f165abbb1090d7145b9c70023b8934d2a8a1520ee0c8.
+- Source Validation run/job/result: 50719765414 / 156509065174 / SUCCESS.
+- Documentation Validation run/job/result: 50719765394 / 156509065113 / SUCCESS.
+- Debug preflight run/job/result: 50720640048 / 156511818953 / FAILURE.
+- Failed step: Wait for the same-SHA READY Build App task (step 5).
+- Root cause: the active checkpoint still marked this consumed task BLOCKED and left its exact SHA/tree and Docs/Source run/job fields PENDING. All 30 bounded polls returned the same READY-gate mismatch.
+- Build operation: NOT REACHED. Build, Debug identity/count/hash verification, upload, download and byte-comparison steps were skipped.
+- Artifact: NONE — no APK, upload or artifact ID was produced.
+- Disposition: immutable FAILED — READY-GATE TIMEOUT / NO APK; do not retry or reopen this consumed workflow event.
+- History import: WAITING_OWNER_DECISION; no legacy history import, snapshot, squash, rewrite or vendored copy was performed.
+- Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains COMPLETED immutable history; its artifact is not proof for this dependency refresh.
+
+### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003
+
 - Status: BLOCKED — AWAITING SAME-SHA DOCUMENTATION AND ANDROID SOURCE VALIDATION.
 - Linked Code Work Package: LOGOS-FROSTLINK-DEPENDENCY-REFRESH-001 — IN_PROGRESS.
-- Exact source SHA: PENDING_SOURCE_VALIDATION.
-- Exact source tree SHA: PENDING_SOURCE_VALIDATION.
-- Source Validation run/job/result: PENDING.
+- Exact source SHA: PENDING_FRESH_SOURCE_VALIDATION.
+- Exact source tree SHA: PENDING_FRESH_SOURCE_VALIDATION.
 - Documentation Validation run/job/result: PENDING.
+- Android Source Validation run/job/result: PENDING.
 - WRITE_OBJECTIVE: NONE.
 - WRITE_SCOPE: NONE.
 - Repair mode: RUN_ONLY; repair cycles 0; retry NO.
-- Build operation: one non-publishing assembleDebug after exact-SHA READY gate; verify com.horizon.logoss10ultra.debug, one APK, size, SHA-256, artifact download and byte-identical cmp.
+- Build operation: one non-publishing assembleDebug after the exact-SHA READY gate; verify com.horizon.logoss10ultra.debug, one APK, size, SHA-256, artifact upload/download and byte-identical cmp.
 - History import: WAITING_OWNER_DECISION; this independent Debug build does not require import, snapshot, squash, rewrite or legacy source mutation.
-- Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains COMPLETED immutable history; never reuse its artifact as proof for this upgraded source.
+- Task LOGOS-FROSTLINK-ANDROID-DEBUG-002 remains immutable FAILED — READY-GATE TIMEOUT / NO APK; do not reuse its consumed event. Task 001 LOGOS-FROSTLINK-ANDROID-DEBUG-001 remains COMPLETED immutable history.
 <!-- ACTIVE_CHECKPOINT_END -->

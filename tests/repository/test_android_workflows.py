@@ -182,12 +182,12 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         workflow = self._read(".github/workflows/android-debug-apk.yml")
         checkpoint = self._read("brain/operations/CHAT_TRANSFER.md")
         self.assertIn(
-            'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002"',
+            'marker = "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003"',
             workflow,
         )
         self.assertNotIn("LOGOS-FROSTLINK-ANDROID-DEBUG-001", workflow)
         self.assertIn(
-            "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-002",
+            "### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-003",
             checkpoint,
         )
         self.assertIn(
