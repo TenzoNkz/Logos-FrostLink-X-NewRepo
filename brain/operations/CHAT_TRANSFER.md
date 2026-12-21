@@ -11,21 +11,21 @@ Only content between the markers below authorizes current work. Superseded recor
 - Toolchain verified from live configuration: AGP 9.4.1, Kotlin Gradle Plugin 2.5.0, Gradle 9.8.1 distribution SHA-256 dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f, JDK 17, compile SDK 37.2 / build tools 36.0.0, target SDK 36, minimum SDK 26.
 - Product boundary: exactly Control and Lighting; one typed simulator state/reducer; offline, local SIM-only; no BLE, Wi-Fi/network, USB, serial, GPIO, sensors, actuators, account, backend or telemetry upload.
 - History import: WAITING_OWNER_DECISION. No import, snapshot, squash, rewrite, LFS operation or history workflow dispatch is authorized or required for native source validation / Debug delivery.
-- Android Source Validation: new run required on the exact final source SHA; prior run 48848147869 was CANCELLED and instrumentation was SKIPPED.
-- Documentation Validation: new terminal SUCCESS required on the same final source SHA.
+- Android Source Validation: run 50710279309 / job 156479033956 SUCCESS on exact source SHA ac9c4bfefc3cc6ec15fd5d37bcb864fc2db9ccb043f338588a1e0bbd8f4309e8 (tree 22765fc55a683aad73b399394e95a66461799a418288006343286fb0f6e9a083); lint, JVM tests, Debug compile, KVM, API 36 boot and Compose instrumentation all passed.
+- Documentation Validation: run 50710279218 / job 156479002731 SUCCESS on the same exact source SHA.
 - CODE_WORK_PACKAGE: superseded by the current Parent package for the exact Stage D allowlist; retain its prior checkpoint/history below this active region.
 - BUILD_APP_TASK: LOGOS-FROSTLINK-ANDROID-DEBUG-001, blocked pending fresh same-SHA Source Validation, Documentation Validation and the post-validation READY record.
 
 ### BUILD_APP_TASK — LOGOS-FROSTLINK-ANDROID-DEBUG-001
 
-- Status: BLOCKED — FRESH_SAME_SHA_SOURCE_AND_DOCUMENTATION_VALIDATION
-- Exact source SHA: UNBOUND
-- Exact source tree SHA: UNBOUND
-- Source Validation run/job/result: pending
-- Documentation Validation run/job/result: pending
+- Status: READY_FOR_BUILD_COMMAND
+- Exact source SHA: ac9c4bfefc3cc6ec15fd5d37bcb864fc2db9ccb043f338588a1e0bbd8f4309e8
+- Exact source tree SHA: 22765fc55a683aad73b399394e95a66461799a418288006343286fb0f6e9a083
+- Source Validation run/job/result: 50710279309 / 156479033956 / SUCCESS
+- Documentation Validation run/job/result: 50710279218 / 156479002731 / SUCCESS
 - Operation: non-publishing Android Debug APK only, automatically gated from successful main Source Validation workflow_run.
 - Write scope: NONE for App source; the task's exact metadata fields may be updated after successful validation and artifact evidence.
-- Readiness gate: both validation runs/jobs must be terminal SUCCESS on the same exact source SHA; status packet must bind the source commit/tree and both run/job IDs before build.
+- Readiness gate: both validation runs/jobs are terminal SUCCESS on the same exact source SHA; status packet binds the source commit/tree and both run/job IDs.
 - Artifact acceptance: exactly one APK with applicationId com.horizon.logoss10ultra.debug; upload/download one artifact; verify byte size, SHA-256 and byte-for-byte round trip.
 - No Release, signing, AAB, store publication, history import, device install or physical validation.
 
