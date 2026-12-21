@@ -35,6 +35,11 @@ class LayoutTests(unittest.TestCase):
         (root / "app/src/main/kotlin/com/horizon/logoss10ultra/LogosS10App.kt").write_text("enum class LogosDestination { Control, Lighting }")
         return temp, root
 
+    def test_repository_agent_prompt_and_state_are_required(self):
+        from scripts.check_repository_layout import REQUIRED
+        self.assertIn("brain/operations/AI_AGENT_MASTER_PROMPT.md", REQUIRED)
+        self.assertIn("brain/operations/AI_AGENT_SESSION_STATE.md", REQUIRED)
+
     def test_full_layout_and_debug_identity_are_accepted(self):
         temp, root = self._root()
         with temp:
