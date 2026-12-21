@@ -1,6 +1,6 @@
 # Logos FrostLink X
 
-Native Android companion-app successor for the LOGOS S10 ULTRA product family. This repository is the Kotlin / Jetpack Compose destination; the legacy `TenzoNkz/Logos-S10-App` repository remains immutable and is imported under `archive/legacy/Logos-S10-App/`.
+Native Android companion-app successor for the LOGOS S10 ULTRA product family. This repository is the Kotlin / Jetpack Compose destination; the legacy `TenzoNkz/Logos-S10-App` repository remains an immutable, separate read-only repository. No legacy history import or vendored copy is included; `archive/import-request.md` remains `WAITING_OWNER_DECISION`.
 
 ## Product boundary
 
