@@ -118,6 +118,20 @@ class AndroidWorkflowContractTests(unittest.TestCase):
         self.assertIn("timeout 10s cat /tmp/frostlink-emulator.log", workflow)
         self.assertIn("timeout 10s adb kill-server", workflow)
 
+    def test_compose_failure_collects_and_uploads_results_after_instrumentation(self):
+        workflow = self._read(".github/workflows/android-validation.yml")
+        instrumentation = workflow.index("Run Compose instrumentation tests")
+        diagnostics = workflow.index("Capture emulator and Compose instrumentation diagnostics on failure")
+        upload = workflow.index("Upload Compose instrumentation reports")
+        cleanup = workflow.index("Stop emulator and ADB")
+        self.assertLess(instrumentation, diagnostics)
+        self.assertLess(diagnostics, upload)
+        self.assertLess(upload, cleanup)
+        self.assertIn("app/build/outputs/androidTest-results/connected", workflow)
+        self.assertIn("app/build/reports/androidTests/connected", workflow)
+        self.assertIn("FAILED TEST:", workflow)
+        self.assertIn("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02", workflow)
+
     def test_local_simulator_remains_offline_and_debug_identity_is_separate(self):
         readme = self._read("README.md")
         manifest = self._read("app/src/main/AndroidManifest.xml")

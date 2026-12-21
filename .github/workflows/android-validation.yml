@@ -126,15 +126,54 @@ jobs:
             exit 1
           fi
           test "$(timeout --signal=TERM --kill-after=2s 8s adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
-      - name: Capture emulator and device diagnostics on failure
+      - name: Run Compose instrumentation tests
+        run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
+      - name: Capture emulator and Compose instrumentation diagnostics on failure
         if: failure()
         shell: bash
         run: |
           timeout 10s adb devices -l || true
-          timeout 20s adb -s emulator-5554 logcat -d -t 3000 || true
+          timeout 20s adb -s emulator-5554 logcat -d -t 6000 || true
           timeout 10s cat /tmp/frostlink-emulator.log || true
-      - name: Run Compose instrumentation tests
-        run: ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          roots = (
+              Path("app/build/outputs/androidTest-results/connected"),
+              Path("app/build/reports/androidTests/connected"),
+              Path("app/build/reports/tests"),
+          )
+          reports = sorted(p for root in roots if root.exists() for p in root.rglob("*.xml"))
+          if not reports:
+              print("No Android instrumentation XML reports were produced.")
+          for report in reports:
+              print(f"INSTRUMENTATION REPORT: {report}")
+              try:
+                  root = ET.parse(report).getroot()
+              except (OSError, ET.ParseError) as exc:
+                  print(f"Cannot parse {report}: {exc}")
+                  continue
+              suites = [root] if root.tag == "testsuite" else root.findall(".//testsuite")
+              for suite in suites:
+                  print("SUMMARY", {k: suite.get(k) for k in ("name", "tests", "failures", "errors", "skipped")})
+                  for case in suite.findall(".//testcase"):
+                      for failure in list(case.findall("failure")) + list(case.findall("error")):
+                          print(f"FAILED TEST: {case.get('classname')}.{case.get('name')}")
+                          print((failure.get("message") or "")[:4000])
+                          print((failure.text or "")[:12000])
+          PY
+      - name: Upload Compose instrumentation reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frostlink-compose-instrumentation-${{ github.sha }}
+          path: |
+            app/build/outputs/androidTest-results/connected/
+            app/build/reports/androidTests/connected/
+            app/build/reports/tests/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Stop emulator and ADB
         if: always()
         shell: bash
